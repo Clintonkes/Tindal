@@ -58,9 +58,8 @@ export const site = {
   colors: {
     loam: '#1C1B17', // ink: text and dark sections
     fog: '#ECEEE5', // canvas: page background
-    fern: '#23483A', // deep primary: links, secondary buttons, feature panels
+    fern: '#23483A', // the accent: buttons, links, the cut-line motif, feature panels
     straw: '#D8C9A0', // warm secondary surface
-    orange: '#F25A1E', // the bold accent (mower orange): primary buttons, motif. Never text on light.
   },
 
   fonts: {

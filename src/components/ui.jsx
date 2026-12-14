@@ -18,7 +18,7 @@ export function Eyebrow({ children, className = '' }) {
 }
 
 /** The two-stroke cut mark, used large as decoration. */
-export function CutMark({ className = 'h-8 w-12', color = '#F25A1E' }) {
+export function CutMark({ className = 'h-8 w-12', color = '#9FD3A8' }) {
   return (
     <svg viewBox="0 0 60 40" className={className} aria-hidden="true" focusable="false">
       <path d="M0 40L22 0H34L12 40Z" fill={color} />
@@ -47,7 +47,7 @@ export function QuoteButtons({ dark = false, className = '' }) {
       <Link to="/quote" className="btn-primary">
         Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
       </Link>
-      <a href={site.phoneHref} className={`btn-line ${dark ? 'text-fog hover:text-orange' : 'text-loam hover:text-fern'}`}>
+      <a href={site.phoneHref} className={`btn-line ${dark ? 'text-fog hover:text-sprout' : 'text-loam hover:text-fern'}`}>
         <Phone aria-hidden="true" /> {site.phoneDisplay}
       </a>
     </div>
@@ -97,10 +97,10 @@ export function Crumbs({ items, dark = false }) {
 }
 
 /** Closing call-to-action band. Variant picks one of two compositions so pages don't repeat. */
-export function CtaBand({ title = 'Let’s get your yard on the route.', text, variant = 'orange' }) {
-  if (variant === 'fern') {
+export function CtaBand({ title = 'Let’s get your yard on the route.', text, variant = 'solid' }) {
+  if (variant === 'loam') {
     return (
-      <section aria-labelledby="cta-title" className="on-dark stripes py-20 md:py-24">
+      <section aria-labelledby="cta-title" className="on-dark stripes-loam py-20 md:py-24">
         <div className="frame grid items-end gap-10 md:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <h2 id="cta-title" className="text-headline">
@@ -116,8 +116,8 @@ export function CtaBand({ title = 'Let’s get your yard on the route.', text, v
     );
   }
   return (
-    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-orange py-20 text-loam md:py-24">
-      <CutMark className="pointer-events-none absolute -right-10 -top-6 h-72 w-[26rem] opacity-[0.14]" color="#1C1B17" />
+    <section aria-labelledby="cta-title" className="on-dark relative overflow-hidden !bg-fern py-20 md:py-24">
+      <CutMark className="pointer-events-none absolute -right-10 -top-6 h-72 w-[26rem] opacity-[0.12]" color="#ECEEE5" />
       <div className="frame relative">
         <Reveal className="max-w-4xl">
           <h2 id="cta-title" className="text-headline">
@@ -129,7 +129,7 @@ export function CtaBand({ title = 'Let’s get your yard on the route.', text, v
           <Link to="/quote" className="btn-dark">
             Start my quote <ArrowRight className="arrow" aria-hidden="true" />
           </Link>
-          <a href={site.phoneHref} className="btn-line text-loam hover:border-fog">
+          <a href={site.phoneHref} className="btn-line text-fog hover:text-sprout">
             <Phone aria-hidden="true" /> Call {site.phoneDisplay}
           </a>
         </Reveal>

@@ -85,7 +85,7 @@ export default function BlogPost() {
           </Link>
         </nav>
       )}
-      <CtaBand variant="fern" title="Prefer to leave it to us?" text="Weekly mowing, aeration, overseeding and the rest, across southeast Queens." />
+      <CtaBand variant="loam" title="Prefer to leave it to us?" text="Weekly mowing, aeration, overseeding and the rest, across southeast Queens." />
     </>
   );
 }

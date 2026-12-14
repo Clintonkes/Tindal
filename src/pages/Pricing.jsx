@@ -105,13 +105,13 @@ export default function Pricing() {
           <ol className="mt-14 grid gap-px bg-rule md:grid-cols-5">
             {factors.map((f, i) => (
               <Reveal as="li" key={f.k} delay={i * 70} className="flex flex-col bg-paper p-6">
-                <span className="num text-[0.85rem] text-ember">{String(i + 1).padStart(2, '0')}</span>
+                <span className="num text-[0.85rem] text-fern">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-3 text-[1.5rem]">{f.k}</h3>
                 <p className="mt-1 font-semibold">{f.title}</p>
                 <p className="mt-3 flex-1 text-[0.97rem] text-muted">{f.text}</p>
                 <div className="mt-6 flex gap-1" role="img" aria-label={`Effect on price: ${f.weight} out of 5`}>
                   {Array.from({ length: 5 }, (_, j) => (
-                    <span key={j} className={`h-2 flex-1 -skew-x-[25deg] ${j < f.weight ? 'bg-orange' : 'bg-rule'}`} />
+                    <span key={j} className={`h-2 flex-1 -skew-x-[25deg] ${j < f.weight ? 'bg-fern' : 'bg-rule'}`} />
                   ))}
                 </div>
               </Reveal>
@@ -138,8 +138,8 @@ export default function Pricing() {
                   {plans.map((p, i) => (
                     <th key={p} scope="col" className="px-2 pb-4 text-center align-bottom">
                       <span
-                        className="chamfer block px-3 py-4 font-display text-[1.05rem] font-bold text-loam"
-                        style={{ '--c': i === 0 ? '#F25A1E' : '#D8C9A0', '--cut': '12px' }}
+                        className={`chamfer block px-3 py-4 font-display text-[1.05rem] font-bold ${i === 0 ? 'text-fog' : 'text-loam'}`}
+                        style={{ '--c': i === 0 ? '#23483A' : '#D8C9A0', '--cut': '12px' }}
                       >
                         {p}
                         {i === 0 && <span className="mt-0.5 block text-[0.78rem] font-semibold uppercase tracking-label">Best value per visit</span>}
@@ -155,7 +155,7 @@ export default function Pricing() {
                       {label}
                     </th>
                     {vals.map((v, j) => (
-                      <td key={j} className={`px-2 py-4 text-center ${j === 0 ? 'bg-orange/[0.07]' : ''}`}>
+                      <td key={j} className={`px-2 py-4 text-center ${j === 0 ? 'bg-fern/[0.07]' : ''}`}>
                         <Cell v={v} />
                       </td>
                     ))}

@@ -20,10 +20,10 @@ function Hero() {
           <Img {...photos.heroBlock} priority sizes="(min-width:1024px) 56vw, 100vw" className="settle h-full w-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-loam/25 to-transparent" aria-hidden="true" />
         </div>
-        {/* The signature cut: an orange double stripe riding the diagonal. */}
+        {/* The signature cut: a fern double stripe riding the diagonal. */}
         <div aria-hidden="true" className="absolute -left-2 bottom-0 top-0 hidden w-[24%] lg:block">
-          <div className="absolute inset-0 bg-orange [clip-path:polygon(88%_0,100%_0,9%_100%,-3%_100%)]" />
-          <div className="absolute inset-0 bg-orange/50 [clip-path:polygon(76%_0,83%_0,-8%_100%,-15%_100%)]" />
+          <div className="absolute inset-0 bg-fern [clip-path:polygon(88%_0,100%_0,9%_100%,-3%_100%)]" />
+          <div className="absolute inset-0 bg-fern/45 [clip-path:polygon(76%_0,83%_0,-8%_100%,-15%_100%)]" />
         </div>
         <p className="chamfer absolute bottom-10 right-4 max-w-[15rem] px-4 py-3 text-[0.85rem] font-medium text-loam sm:right-8 lg:bottom-12" style={{ '--c': '#F7F8F3', '--cut': '10px' }}>
           <span className="block font-display text-[1rem] font-bold">Jamaica, Queens</span>
@@ -35,7 +35,7 @@ function Hero() {
         <div className="relative z-10 pb-14 pt-10 lg:py-[150px] lg:pr-6">
           <Eyebrow className="animate-rise text-muted">Lawn care · Southeast Queens</Eyebrow>
           <h1 id="hero-title" className="mt-5 animate-rise text-poster [animation-delay:80ms]">
-            Sharp lawns, <span className="relative whitespace-nowrap">block by<span aria-hidden="true" className="absolute -bottom-1 left-0 right-0 h-3 bg-[repeating-linear-gradient(115deg,#F25A1E_0_7px,transparent_7px_12px)]" /></span> block.
+            Sharp lawns, <span className="relative whitespace-nowrap">block by<span aria-hidden="true" className="absolute -bottom-1 left-0 right-0 h-3 bg-[repeating-linear-gradient(115deg,#23483A_0_7px,transparent_7px_12px)]" /></span> block.
           </h1>
           <p className="mt-7 max-w-[34rem] animate-rise text-[1.16rem] text-muted [animation-delay:160ms]">
             {site.name} mows, edges, trims and cleans up yards across Jamaica and southeast Queens, on a set day each week, with every edge cut and every
@@ -66,7 +66,7 @@ function Ribbon() {
   const row = [...words, ...words];
   return (
     <div className="relative z-10 -my-4 overflow-hidden py-4" aria-hidden="true">
-      <div className="on-dark -rotate-[1.6deg] scale-105 border-y-4 border-orange py-4">
+      <div className="on-dark -rotate-[1.6deg] scale-105 border-y-4 border-fern py-4">
         <div className="flex w-max animate-ribbon gap-8 whitespace-nowrap font-display text-[1.35rem] font-bold tracking-[-0.02em] motion-reduce:animate-none">
           {row.map((w, i) => (
             <span key={i} className="flex items-center gap-8">
@@ -99,7 +99,7 @@ function Statement() {
               lawn kept tall enough to stay green through August.
             </p>
           </div>
-          <ArrowLink to="/about" className="mt-8 text-loam decoration-orange hover:text-fern">
+          <ArrowLink to="/about" className="mt-8 text-loam decoration-fern hover:text-fern">
             How we work
           </ArrowLink>
         </Reveal>
@@ -123,7 +123,7 @@ function ServicesList() {
       <div className="frame">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead eyebrow="Services" title="Six jobs, done properly." id="services-title" />
-          <ArrowLink to="/services" className="text-loam decoration-orange hover:text-fern">
+          <ArrowLink to="/services" className="text-loam decoration-fern hover:text-fern">
             All service details
           </ArrowLink>
         </div>
@@ -143,14 +143,14 @@ function ServicesList() {
                     <span className="num pt-1 text-[0.95rem] text-muted sm:pt-0">{String(i + 1).padStart(2, '0')}</span>
                     <span>
                       <span className="flex items-center gap-3 font-display text-[1.5rem] font-bold leading-tight tracking-[-0.025em] transition-colors group-hover:text-fern sm:text-[1.85rem]">
-                        <Icon className="hidden h-6 w-6 text-ember sm:block" aria-hidden="true" />
+                        <Icon className="hidden h-6 w-6 text-fern sm:block" aria-hidden="true" />
                         {s.name}
                       </span>
                       <span className="mt-1.5 block max-w-xl text-[0.99rem] text-muted">{s.short}</span>
                     </span>
                     <span
-                      className="chamfer grid h-11 w-11 place-items-center text-loam transition-colors"
-                      style={{ '--c': active === i ? '#F25A1E' : '#ECEEE5', '--cut': '9px' }}
+                      className={`chamfer grid h-11 w-11 place-items-center transition-colors ${active === i ? 'text-fog' : 'text-loam'}`}
+                      style={{ '--c': active === i ? '#23483A' : '#ECEEE5', '--cut': '9px' }}
                       aria-hidden="true"
                     >
                       <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -189,7 +189,7 @@ function Process() {
         <ol className="mt-16 grid gap-px bg-rule-dark sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((s, i) => (
             <Reveal as="li" key={s.n} delay={i * 90} className="relative bg-loam p-7 pt-8 lg:min-h-[19rem]">
-              <span className="num block text-[3.5rem] leading-none text-orange">{s.n}</span>
+              <span className="num block text-[3.5rem] leading-none text-sprout">{s.n}</span>
               <h3 className="mt-8 text-[1.35rem] leading-tight">{s.title}</h3>
               <p className="mt-3 text-[0.99rem] text-haze">{s.text}</p>
             </Reveal>
@@ -208,7 +208,7 @@ function Year() {
     ['Mowing & edging', 3, 10, 'bg-fern text-fog'],
     ['Beds & mulch', 3, 5, 'bg-loam text-fog'],
     ['Hedges', 4, 8, 'bg-straw text-loam'],
-    ['Aerate & overseed', 7, 9, 'bg-orange text-loam'],
+    ['Aerate & overseed', 7, 9, 'bg-sprout text-loam'],
     ['Fall leaves', 9, 11, 'bg-loam text-fog'],
   ];
   return (
@@ -293,7 +293,7 @@ function FaqTeaser() {
       <div className="frame grid gap-12 lg:grid-cols-[1fr_1.5fr]">
         <Reveal>
           <SectionHead eyebrow="Questions" id="faq-title" title="Asked on almost every walk-through." />
-          <ArrowLink to="/faq" className="mt-8 text-loam decoration-orange hover:text-fern">
+          <ArrowLink to="/faq" className="mt-8 text-loam decoration-fern hover:text-fern">
             Read every answer
           </ArrowLink>
         </Reveal>

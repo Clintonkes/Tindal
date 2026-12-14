@@ -35,14 +35,14 @@ function MapPanel() {
         <path d="M-20 330L820 120" stroke="#ECEEE5" strokeOpacity="0.5" strokeWidth="14" />
         <path d="M-20 330L820 120" stroke="#1C1B17" strokeOpacity="0.25" strokeWidth="2" strokeDasharray="10 12" />
         {/* the cut-line motif as the route */}
-        <path d="M120 300L400 170" stroke="#F25A1E" strokeWidth="6" strokeDasharray="14 10" />
+        <path d="M120 300L400 170" stroke="#9FD3A8" strokeWidth="6" strokeDasharray="14 10" />
       </svg>
       <span className="absolute left-[50%] top-[47%] -translate-x-1/2 -translate-y-full">
-        <span className="chamfer block whitespace-nowrap px-4 py-2.5 font-display text-[0.95rem] font-bold text-loam" style={{ '--c': '#F25A1E', '--cut': '10px' }}>
+        <span className="chamfer block whitespace-nowrap px-4 py-2.5 font-display text-[0.95rem] font-bold text-fog" style={{ '--c': '#1C1B17', '--cut': '10px' }}>
           <MapPin className="mr-1.5 inline h-4 w-4" aria-hidden="true" />
           Tindal Holdings
         </span>
-        <span className="mx-auto block h-4 w-[3px] bg-orange" />
+        <span className="mx-auto block h-4 w-[3px] bg-loam" />
       </span>
       <span className="chamfer absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 p-4 sm:left-auto sm:w-[24rem]" style={{ '--c': '#F7F8F3', '--cut': '12px' }}>
         <span className="text-[0.95rem] text-loam">
@@ -119,7 +119,7 @@ export default function Contact() {
           </h1>
           <p className="mt-6 max-w-xl text-[1.15rem] text-muted">
             A question, a schedule change or something about a visit: reach us whichever way is easiest. Looking for a price?{' '}
-            <Link to="/quote" className="font-semibold text-fern underline decoration-2 underline-offset-4 hover:decoration-orange">
+            <Link to="/quote" className="font-semibold text-fern underline decoration-2 underline-offset-4 hover:decoration-loam">
               Use the quote form
             </Link>{' '}
             instead.
@@ -139,8 +139,8 @@ export default function Contact() {
               <li key={label}>
                 <a
                   href={href}
-                  className={`chamfer group flex h-full flex-col justify-between gap-10 p-6 transition-transform hover:-translate-y-0.5 sm:p-7 ${primary ? 'text-loam' : 'text-fog'}`}
-                  style={{ '--c': primary ? '#F25A1E' : label === 'Text' ? '#23483A' : '#1C1B17', '--cut': '22px' }}
+                  className={`chamfer group flex h-full flex-col justify-between gap-10 p-6 transition-transform hover:-translate-y-0.5 sm:p-7 ${label === 'Email' ? 'text-loam' : 'text-fog'}`}
+                  style={{ '--c': primary ? '#23483A' : label === 'Text' ? '#1C1B17' : '#F7F8F3', '--cut': '22px' }}
                 >
                   <span className="flex items-center justify-between">
                     <span className="eyebrow before:!hidden">{label}</span>
@@ -148,7 +148,7 @@ export default function Contact() {
                   </span>
                   <span>
                     <span className="block break-all font-display text-[1.6rem] font-bold leading-tight tracking-[-0.02em] sm:text-[1.8rem]">{value}</span>
-                    <span className={`mt-2 block text-[0.95rem] ${primary ? 'text-loam' : 'text-haze'}`}>{note}</span>
+                    <span className={`mt-2 block text-[0.95rem] ${label === 'Email' ? 'text-muted' : 'text-haze'}`}>{note}</span>
                   </span>
                 </a>
               </li>

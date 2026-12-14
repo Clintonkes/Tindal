@@ -17,9 +17,7 @@ export default {
         'rule-dark': '#3E3B33', // hairlines on loam
         haze: '#B9BCB0', // secondary text on loam and fern
         'fern-deep': '#1A372C', // fern hover
-        sprout: '#9FD3A8', // fern-family text on loam and fern
-        ember: '#B5400F', // orange-family text on fog and paper
-        'orange-deep': '#D9480F', // orange hover
+        sprout: '#9FD3A8', // light fern tint: accent text and marks on loam and fern
         alert: '#B3261E', // errors on light
         'alert-soft': '#FF9B85', // errors on dark
       },

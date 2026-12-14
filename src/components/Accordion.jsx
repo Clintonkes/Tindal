@@ -19,14 +19,14 @@ export function AccordionItem({ q, a, defaultOpen = false, dark = false, heading
           aria-controls={`${id}-a`}
           onClick={() => setOpen((v) => !v)}
           className={`group flex w-full items-start justify-between gap-6 py-5 text-left font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.25rem] ${
-            dark ? 'hover:text-orange' : 'hover:text-fern'
+            dark ? 'hover:text-sprout' : 'hover:text-fern'
           }`}
         >
           <span>{q}</span>
           <span
             aria-hidden="true"
-            className={`chamfer mt-0.5 grid h-8 w-8 shrink-0 place-items-center transition-colors ${open ? 'text-loam' : dark ? 'text-fog' : 'text-loam'}`}
-            style={{ '--c': open ? '#F25A1E' : dark ? '#2A2822' : '#D8C9A0', '--cut': '7px' }}
+            className={`chamfer mt-0.5 grid h-8 w-8 shrink-0 place-items-center transition-colors ${open ? 'text-fog' : dark ? 'text-fog' : 'text-loam'}`}
+            style={{ '--c': open ? '#23483A' : dark ? '#2A2822' : '#D8C9A0', '--cut': '7px' }}
           >
             <Plus className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
           </span>

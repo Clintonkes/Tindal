@@ -49,7 +49,7 @@ export default function Gallery() {
                   style={{ '--c': on ? '#1C1B17' : 'transparent', '--cut': '8px' }}
                 >
                   {c}
-                  <span className={`num text-[0.78rem] ${on ? 'text-orange' : 'text-muted'}`}>{count(c)}</span>
+                  <span className={`num text-[0.78rem] ${on ? 'text-sprout' : 'text-muted'}`}>{count(c)}</span>
                 </button>
               );
             })}
@@ -92,7 +92,7 @@ export default function Gallery() {
       </section>
 
       <Lightbox items={items} index={index} onClose={() => setIndex(null)} onIndex={setIndex} />
-      <CtaBand variant="fern" title="Want your yard to look like this?" text="Start with a free walk-through and a written quote." />
+      <CtaBand variant="loam" title="Want your yard to look like this?" text="Start with a free walk-through and a written quote." />
     </>
   );
 }

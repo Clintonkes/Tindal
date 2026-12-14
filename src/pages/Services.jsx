@@ -30,7 +30,7 @@ export default function Services() {
         <div className="frame relative">
           <Crumbs dark items={[{ label: 'Home', to: '/' }, { label: 'Services' }]} />
           <h1 id="services-title" className="mt-8 max-w-3xl text-poster">
-            Everything a <span className="text-orange">city yard</span> needs.
+            Everything a <span className="text-sprout">city yard</span> needs.
           </h1>
           <p className="mt-7 max-w-xl text-[1.15rem] text-haze">
             Weekly care on a route, plus the seasonal jobs that keep a lawn thick and the beds sharp. Pick one, or let us build a season around your
@@ -42,7 +42,7 @@ export default function Services() {
                 <li key={s.slug}>
                   <a
                     href={`#${s.slug}`}
-                    className="chamfer inline-flex min-h-[44px] items-center gap-2 px-4 text-[0.95rem] font-semibold text-fog transition-colors hover:text-orange"
+                    className="chamfer inline-flex min-h-[44px] items-center gap-2 px-4 text-[0.95rem] font-semibold text-fog transition-colors hover:text-sprout"
                     style={{ '--c': '#2A2822', '--cut': '8px' }}
                   >
                     <span className="num text-[0.8rem] text-haze">{String(i + 1).padStart(2, '0')}</span>
@@ -64,7 +64,7 @@ export default function Services() {
           <ol className="grid grid-cols-2 gap-px bg-rule md:grid-cols-4">
             {visit.map(([t, d], i) => (
               <li key={t} className="bg-paper px-4 py-3">
-                <span className="num text-[0.85rem] text-ember">{String(i + 1).padStart(2, '0')}</span>
+                <span className="num text-[0.85rem] text-fern">{String(i + 1).padStart(2, '0')}</span>
                 <p className="font-display text-[1.25rem] font-bold">{t}</p>
                 <p className="text-[0.92rem] text-muted">{d}</p>
               </li>
@@ -103,7 +103,7 @@ export default function Services() {
                     ))}
                   </ul>
                   <p className="mt-6 flex items-center gap-2 text-[0.95rem] text-muted">
-                    <CalendarDays className="h-4 w-4 text-ember" aria-hidden="true" /> {s.season} · {s.cadence}
+                    <CalendarDays className="h-4 w-4 text-fern" aria-hidden="true" /> {s.season} · {s.cadence}
                   </p>
                   <Link to={`/services/${s.slug}`} className="btn-dark mt-8">
                     {s.name}: full details <ArrowRight className="arrow" aria-hidden="true" />

@@ -61,7 +61,7 @@ export default function About() {
             </p>
           </Reveal>
           <Reveal delay={200} className="lg:col-span-3">
-            <figure className="border-l-4 border-orange pl-6">
+            <figure className="border-l-4 border-fern pl-6">
               <blockquote className="font-display text-[1.6rem] font-bold leading-tight tracking-[-0.02em]">
                 “Edge, mow, trim, clean. In that order, every visit.”
               </blockquote>
@@ -87,7 +87,7 @@ export default function About() {
             {values.map((v, i) => (
               <Reveal as="li" key={v.title} delay={(i % 2) * 100} className={`border-t border-rule-dark py-9 ${i === values.length - 1 ? 'md:col-span-2' : ''}`}>
                 <div className="flex gap-6">
-                  <span className="num w-12 shrink-0 text-[1.15rem] text-orange">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="num w-12 shrink-0 text-[1.15rem] text-sprout">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <h3 className="text-[1.6rem] leading-tight tracking-[-0.02em]">{v.title}</h3>
                     <p className="mt-3 max-w-lg text-haze">{v.text}</p>
@@ -119,7 +119,7 @@ export default function About() {
               <p className="mt-1 text-muted">
                 {site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}
               </p>
-              <ArrowLink to={site.mapsUrl} external className="mt-4 text-loam decoration-orange hover:text-fern">
+              <ArrowLink to={site.mapsUrl} external className="mt-4 text-loam decoration-fern hover:text-fern">
                 Open in Google Maps
               </ArrowLink>
             </address>
@@ -127,7 +127,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand variant="fern" title="Want to see how we would handle your yard?" text="Book a free walk-through of the yard. You get a written quote afterward, with no obligation to book." />
+      <CtaBand variant="loam" title="Want to see how we would handle your yard?" text="Book a free walk-through of the yard. You get a written quote afterward, with no obligation to book." />
     </>
   );
 }

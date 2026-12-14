@@ -32,7 +32,7 @@ export default function Footer() {
               <ul className="mt-5 space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link to={l.href} className="inline-flex min-h-[40px] items-center text-fog hover:text-orange">
+                    <Link to={l.href} className="inline-flex min-h-[40px] items-center text-fog hover:text-sprout">
                       {l.label}
                     </Link>
                   </li>
@@ -62,24 +62,24 @@ export default function Footer() {
       <div className="frame mt-14">
         <address className="grid gap-px bg-rule-dark not-italic sm:grid-cols-3">
           <a href={site.phoneHref} className="group flex items-center gap-3 bg-loam py-5 pr-4 sm:px-5 sm:first:pl-0">
-            <Phone className="h-5 w-5 shrink-0 text-orange" aria-hidden="true" />
+            <Phone className="h-5 w-5 shrink-0 text-sprout" aria-hidden="true" />
             <span>
               <span className="block text-[0.8rem] uppercase tracking-label text-haze">Call or text</span>
-              <span className="font-display text-[1.15rem] font-semibold group-hover:text-orange">{site.phoneDisplay}</span>
+              <span className="font-display text-[1.15rem] font-semibold group-hover:text-sprout">{site.phoneDisplay}</span>
             </span>
           </a>
           <a href={site.emailHref} className="group flex items-center gap-3 bg-loam py-5 pr-4 sm:px-5">
-            <Mail className="h-5 w-5 shrink-0 text-orange" aria-hidden="true" />
+            <Mail className="h-5 w-5 shrink-0 text-sprout" aria-hidden="true" />
             <span className="min-w-0">
               <span className="block text-[0.8rem] uppercase tracking-label text-haze">Email</span>
-              <span className="block break-all font-display text-[1.05rem] font-semibold group-hover:text-orange">{site.email}</span>
+              <span className="block break-all font-display text-[1.05rem] font-semibold group-hover:text-sprout">{site.email}</span>
             </span>
           </a>
           <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 bg-loam py-5 pr-4 sm:px-5">
-            <MapPin className="h-5 w-5 shrink-0 text-orange" aria-hidden="true" />
+            <MapPin className="h-5 w-5 shrink-0 text-sprout" aria-hidden="true" />
             <span>
               <span className="block text-[0.8rem] uppercase tracking-label text-haze">Based in</span>
-              <span className="font-display text-[1.05rem] font-semibold group-hover:text-orange">
+              <span className="font-display text-[1.05rem] font-semibold group-hover:text-sprout">
                 {a.street}, {a.city}, {a.region} {a.postal}
               </span>
               <span className="sr-only"> (opens Google Maps in a new tab)</span>

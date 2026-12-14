@@ -33,14 +33,14 @@
     text-wrap: pretty;
   }
   ::selection {
-    @apply bg-orange text-loam;
+    @apply bg-fern text-fog;
   }
   :focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
   .on-dark {
-    --focus: theme('colors.orange');
+    --focus: theme('colors.sprout');
   }
   img {
     @apply max-w-full;
@@ -84,11 +84,19 @@
     transform: translateY(1px);
   }
   .btn-primary {
-    --c: theme('colors.orange');
-    @apply btn text-loam;
+    --c: theme('colors.fern');
+    @apply btn text-fog;
   }
   .btn-primary:hover {
-    --c: #ff7a45;
+    --c: theme('colors.fern-deep');
+  }
+  /* On black or green sections the primary button flips to light. */
+  .on-dark .btn-primary {
+    --c: theme('colors.fog');
+    @apply text-loam;
+  }
+  .on-dark .btn-primary:hover {
+    --c: theme('colors.sprout');
   }
   .btn-dark {
     --c: theme('colors.loam');
@@ -128,7 +136,11 @@
   .eyebrow::before {
     content: '';
     @apply inline-block h-3.5 w-[18px] shrink-0;
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.orange') 22% 44%, transparent 44% 58%, theme('colors.orange') 58% 80%, transparent 80%);
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.fern') 22% 44%, transparent 44% 58%, theme('colors.fern') 58% 80%, transparent 80%);
+  }
+  .on-dark .eyebrow::before,
+  .on-dark .cut-list > li::before {
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.sprout') 22% 44%, transparent 44% 58%, theme('colors.sprout') 58% 80%, transparent 80%);
   }
   .num {
     @apply font-display font-bold tabular-nums tracking-tight;
@@ -165,7 +177,7 @@
   .cut-list > li::before {
     content: '';
     @apply absolute left-0 top-[0.5em] h-3 w-[16px];
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.orange') 22% 44%, transparent 44% 58%, theme('colors.orange') 58% 80%, transparent 80%);
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.fern') 22% 44%, transparent 44% 58%, theme('colors.fern') 58% 80%, transparent 80%);
   }
 
   /* ── Forms ── */
@@ -190,7 +202,7 @@
     @apply border-fog/35 bg-loam-2 text-fog placeholder:text-haze/80;
   }
   .on-dark .input:focus {
-    @apply border-orange bg-loam-2;
+    @apply border-sprout bg-loam-2;
   }
   .on-dark .input[aria-invalid='true'] {
     @apply border-alert-soft;
@@ -217,7 +229,7 @@
   .tile:has(input:checked)::after {
     content: '';
     @apply absolute right-0 top-0 h-5 w-5;
-    background: linear-gradient(225deg, theme('colors.orange') 50%, transparent 50%);
+    background: linear-gradient(225deg, theme('colors.fern') 50%, transparent 50%);
   }
   .tile:has(input:focus-visible) {
     outline: 3px solid var(--focus);
@@ -238,7 +250,7 @@
     @apply mt-8 font-display text-[1.3rem] leading-snug;
   }
   .prose-tindal a {
-    @apply font-semibold text-fern underline decoration-2 underline-offset-4 hover:decoration-orange;
+    @apply font-semibold text-fern underline decoration-2 underline-offset-4 hover:decoration-loam;
   }
   .prose-tindal ul > li {
     @apply relative mt-2.5 pl-8;
@@ -246,7 +258,7 @@
   .prose-tindal ul > li::before {
     content: '';
     @apply absolute left-0 top-[0.55em] h-3 w-[16px];
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.orange') 22% 44%, transparent 44% 58%, theme('colors.orange') 58% 80%, transparent 80%);
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.fern') 22% 44%, transparent 44% 58%, theme('colors.fern') 58% 80%, transparent 80%);
   }
   .prose-tindal ol {
     @apply list-decimal space-y-2.5 pl-6 marker:font-display marker:font-bold;
@@ -258,7 +270,7 @@
   /* ── Loader: three blade cuts mowing across ── */
   .loader {
     @apply block h-3 w-24;
-    background-image: repeating-linear-gradient(115deg, theme('colors.orange') 0 6px, transparent 6px 14px);
+    background-image: repeating-linear-gradient(115deg, theme('colors.fern') 0 6px, transparent 6px 14px);
     animation: mow 0.9s linear infinite;
   }
 }

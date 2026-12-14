@@ -13,10 +13,10 @@ export function AnnouncementBar() {
   return (
     <div className="on-dark relative z-[51] border-b border-rule-dark text-[0.9rem]">
       <div className="frame flex min-h-[44px] items-center justify-center gap-3 py-2 pr-12 text-center">
-        <span aria-hidden="true" className="hidden h-2.5 w-4 shrink-0 bg-[linear-gradient(115deg,transparent_0_22%,#F25A1E_22%_44%,transparent_44%_58%,#F25A1E_58%_80%,transparent_80%)] sm:inline-block" />
+        <span aria-hidden="true" className="hidden h-2.5 w-4 shrink-0 bg-[linear-gradient(115deg,transparent_0_22%,#9FD3A8_22%_44%,transparent_44%_58%,#9FD3A8_58%_80%,transparent_80%)] sm:inline-block" />
         <p>
           {a.text}{' '}
-          <Link to={a.href} className="whitespace-nowrap font-semibold text-orange underline decoration-2 underline-offset-4 hover:text-fog">
+          <Link to={a.href} className="whitespace-nowrap font-semibold text-sprout underline decoration-2 underline-offset-4 hover:text-fog">
             {a.linkLabel}
           </Link>
         </p>
@@ -38,7 +38,7 @@ function DesktopLink({ to, children }) {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `relative px-3 py-2 text-[0.97rem] font-medium transition-colors after:absolute after:bottom-0.5 after:left-3 after:right-3 after:h-[3px] after:origin-left after:bg-orange after:transition-transform after:duration-300 hover:text-fern ${
+        `relative px-3 py-2 text-[0.97rem] font-medium transition-colors after:absolute after:bottom-0.5 after:left-3 after:right-3 after:h-[3px] after:origin-left after:bg-fern after:transition-transform after:duration-300 hover:text-fern ${
           isActive ? 'text-loam after:scale-x-100' : 'text-loam/80 after:scale-x-0 hover:after:scale-x-100'
         }`
       }
@@ -94,7 +94,7 @@ export default function Header() {
             href={site.phoneHref}
             className="hidden items-center gap-2 px-2 font-display text-[0.97rem] font-semibold text-loam hover:text-fern xl:inline-flex"
           >
-            <Phone className="h-4 w-4 text-ember" aria-hidden="true" />
+            <Phone className="h-4 w-4 text-fern" aria-hidden="true" />
             {site.phoneDisplay}
           </a>
           <Link to="/quote" className="btn-primary hidden !min-h-[46px] !px-5 sm:inline-flex">
@@ -138,7 +138,7 @@ export default function Header() {
                     end={n.href === '/'}
                     className={({ isActive }) =>
                       `flex items-baseline justify-between py-4 font-display text-[2rem] font-bold leading-none tracking-[-0.03em] xs:text-[2.3rem] ${
-                        isActive ? 'text-orange' : 'text-fog hover:text-orange'
+                        isActive ? 'text-sprout' : 'text-fog hover:text-sprout'
                       }`
                     }
                   >

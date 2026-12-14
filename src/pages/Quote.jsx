@@ -261,7 +261,7 @@ function Summary({ d, step, onEdit }) {
             <div className="flex items-center justify-between gap-3 border-b border-rule-dark pb-2">
               <h3 className="font-display text-[1rem] font-bold">{s.title}</h3>
               {onEdit && step > s.step && (
-                <button type="button" onClick={() => onEdit(s.step)} className="inline-flex min-h-[36px] items-center gap-1 text-[0.85rem] font-semibold text-orange hover:text-fog">
+                <button type="button" onClick={() => onEdit(s.step)} className="inline-flex min-h-[36px] items-center gap-1 text-[0.85rem] font-semibold text-sprout hover:text-fog">
                   <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit<span className="sr-only"> {s.title.toLowerCase()}</span>
                 </button>
               )}
@@ -425,7 +425,7 @@ export default function Quote() {
                 Tell us about your yard.
               </h1>
             </div>
-            <a href={site.phoneHref} className="btn-line text-fog hover:text-orange">
+            <a href={site.phoneHref} className="btn-line text-fog hover:text-sprout">
               <Phone aria-hidden="true" /> Rather talk? {site.phoneDisplay}
             </a>
           </div>
@@ -441,7 +441,7 @@ export default function Quote() {
               aria-valuetext={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step].title}`}
             >
               <div
-                className="h-full bg-orange bg-[repeating-linear-gradient(115deg,rgba(28,27,23,0.25)_0_6px,transparent_6px_14px)] transition-[width] duration-500 ease-out"
+                className="h-full bg-sprout bg-[repeating-linear-gradient(115deg,rgba(28,27,23,0.25)_0_6px,transparent_6px_14px)] transition-[width] duration-500 ease-out"
                 style={{ width: `${Math.max(progress, 4)}%` }}
               />
             </div>
@@ -462,7 +462,7 @@ export default function Quote() {
         <div className="frame grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14">
           <form onSubmit={onSubmit} noValidate aria-labelledby="step-title">
             <div className="flex items-center gap-4">
-              <span className="num text-[1rem] text-ember">
+              <span className="num text-[1rem] text-fern">
                 {String(step + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}
               </span>
               <span className="cut-rule max-w-[8rem]" aria-hidden="true" />

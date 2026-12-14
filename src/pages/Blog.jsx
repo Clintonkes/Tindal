@@ -94,7 +94,7 @@ export default function Blog() {
             <ul className="mt-5 border-t border-rule-dark">
               {services.slice(0, 4).map((s) => (
                 <li key={s.slug} className="border-b border-rule-dark">
-                  <Link to={`/services/${s.slug}`} className="flex min-h-[48px] items-center justify-between text-fog hover:text-orange">
+                  <Link to={`/services/${s.slug}`} className="flex min-h-[48px] items-center justify-between text-fog hover:text-sprout">
                     {s.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </li>

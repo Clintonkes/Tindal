@@ -41,7 +41,7 @@ export default function ServiceDetail() {
         <div className="frame relative -mt-40 sm:-mt-48">
           <div className="chamfer on-dark max-w-3xl p-7 sm:p-10" style={{ '--c': '#1C1B17', '--cut': '34px' }}>
             <Crumbs dark items={[{ label: 'Home', to: '/' }, { label: 'Services', to: '/services' }, { label: s.name }]} />
-            <div className="mt-6 flex items-center gap-3 text-orange">
+            <div className="mt-6 flex items-center gap-3 text-sprout">
               <Icon className="h-6 w-6" aria-hidden="true" />
               <span className="num text-[0.95rem]">
                 {String(index + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
@@ -66,7 +66,7 @@ export default function ServiceDetail() {
                 [Target, 'Best for', s.idealFor],
               ].map(([I, k, v]) => (
                 <div key={k} className="flex gap-4 bg-paper p-5">
-                  <I className="mt-1 h-5 w-5 shrink-0 text-ember" aria-hidden="true" />
+                  <I className="mt-1 h-5 w-5 shrink-0 text-fern" aria-hidden="true" />
                   <div>
                     <dt className="eyebrow !gap-0 text-muted before:!hidden">{k}</dt>
                     <dd className="mt-1 font-medium">{v}</dd>
@@ -89,7 +89,7 @@ export default function ServiceDetail() {
               <ul className="mt-10 border-t-2 border-loam">
                 {s.includes.map((x, i) => (
                   <li key={x} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-rule py-5 text-[1.1rem]">
-                    <span className="num text-ember">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="num text-fern">{String(i + 1).padStart(2, '0')}</span>
                     <span>{x}</span>
                   </li>
                 ))}
@@ -118,7 +118,7 @@ export default function ServiceDetail() {
           </h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {s.steps.map((st, i) => (
-              <Reveal as="li" key={st.title} delay={i * 90} className="border-t-2 border-orange pt-5">
+              <Reveal as="li" key={st.title} delay={i * 90} className="border-t-2 border-sprout pt-5">
                 <span className="num text-[0.95rem] text-sprout">Step {i + 1}</span>
                 <h3 className="mt-2 text-[1.45rem]">{st.title}</h3>
                 <p className="mt-2 text-haze">{st.text}</p>

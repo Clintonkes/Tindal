@@ -27,7 +27,7 @@ export default function NotFound() {
             >
               404
             </p>
-            <div className="mt-2 h-3 max-w-[38rem] bg-[repeating-linear-gradient(115deg,#F25A1E_0_10px,transparent_10px_16px)]" aria-hidden="true" />
+            <div className="mt-2 h-3 max-w-[38rem] bg-[repeating-linear-gradient(115deg,#9FD3A8_0_10px,transparent_10px_16px)]" aria-hidden="true" />
             <h1 id="nf-title" className="mt-10 max-w-xl text-headline">
               Nothing is growing on this page.
             </h1>
@@ -51,7 +51,7 @@ export default function NotFound() {
             <ul className="mt-4 border-t border-rule-dark">
               {shortcuts.map((s) => (
                 <li key={s.href} className="border-b border-rule-dark">
-                  <Link to={s.href} className="flex min-h-[50px] items-center justify-between font-semibold hover:text-orange">
+                  <Link to={s.href} className="flex min-h-[50px] items-center justify-between font-semibold hover:text-sprout">
                     {s.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </li>

@@ -27,7 +27,7 @@ export default function Faq() {
         <div className="frame relative">
           <Crumbs dark items={[{ label: 'Home', to: '/' }, { label: 'FAQ' }]} />
           <h1 id="faq-title" className="mt-8 max-w-4xl text-poster">
-            Questions, answered <span className="text-orange">straight.</span>
+            Questions, answered <span className="text-sprout">straight.</span>
           </h1>
           <p className="mt-6 max-w-xl text-[1.12rem] text-haze">
             The things people ask on the phone and on walk-throughs, grouped so you can find yours quickly.
@@ -62,7 +62,7 @@ export default function Faq() {
             {faqGroups.map((g, i) => (
               <Reveal as="section" key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-32">
                 <div className="flex items-baseline gap-4">
-                  <span className="num text-[1rem] text-ember">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="num text-[1rem] text-fern">{String(i + 1).padStart(2, '0')}</span>
                   <h2 id={`${g.id}-title`} className="text-title">
                     {g.title}
                   </h2>
@@ -92,7 +92,7 @@ export default function Faq() {
             ].map(({ I, label, value, href }) => (
               <li key={label}>
                 <a href={href} className="chamfer group flex h-full items-center gap-4 p-6 transition-colors" style={{ '--c': '#ECEEE5', '--cut': '16px' }}>
-                  <I className="h-6 w-6 shrink-0 text-ember" aria-hidden="true" />
+                  <I className="h-6 w-6 shrink-0 text-fern" aria-hidden="true" />
                   <span className="min-w-0">
                     <span className="block text-[0.85rem] uppercase tracking-label text-muted">{label}</span>
                     <span className="block break-all font-display text-[1.15rem] font-bold group-hover:text-fern">{value}</span>
