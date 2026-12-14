@@ -39,7 +39,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run lint
-      # One build serves both https://<owner>.github.io/dolel/ and a custom
+      # One build serves both https://<owner>.github.io/Tindal/ and a custom
       # domain root: asset URLs and the router base are resolved at runtime.
       - run: npm run build
       - name: Add CNAME for custom domain

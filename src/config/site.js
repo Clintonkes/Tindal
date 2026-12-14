@@ -146,10 +146,10 @@ export const site = {
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
-    // one build works at https://clintonkes.github.io/dolel/ and at the root
+    // one build works at https://clintonkes.github.io/Tindal/ and at the root
     // of the custom domain.
-    repoBase: 'dolel',
-    githubUrl: 'https://clintonkes.github.io/dolel',
+    repoBase: 'Tindal',
+    githubUrl: 'https://clintonkes.github.io/Tindal',
     // Canonical URLs, Open Graph, sitemap and CNAME use this; the
     // CUSTOM_DOMAIN repo variable overrides it at build.
     domain: 'https://dolelllc.com',

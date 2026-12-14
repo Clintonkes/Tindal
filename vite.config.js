@@ -39,7 +39,7 @@ function seoFiles() {
 
 export default defineConfig({
   // Relative asset paths: the same build works at the domain root and under
-  // /dolel/ on github.io. public/404.html always lands visitors on the
+  // /Tindal/ on github.io. public/404.html always lands visitors on the
   // base index.html, so relative URLs resolve correctly on deep links.
   base: './',
   plugins: [react(), seoFiles()],

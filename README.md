@@ -5,7 +5,7 @@ Marketing site for **Dolel LLC**, a lawn care company at 4817 Harlow Blvd, Jacks
 - **Frontend**: React 18, Vite, React Router, Tailwind, react-helmet-async and lucide-react, in `src/`. Deployed to GitHub Pages by `.github/workflows/frontend.yml` on every push to `main`.
 - **Backend (optional)**: FastAPI and SQLAlchemy, in `backend/`. Stores quote requests and contact messages and sends emails. Deployable to Render from `render.yaml` and the `Dockerfile`. The site works without it (see Forms).
 
-Repository: https://github.com/Clintonkes/dolel
+Repository: https://github.com/Clintonkes/Tindal
 
 ## Design system
 
@@ -83,7 +83,7 @@ ADMIN_PASSWORD=devpass123 uvicorn main:app --reload   # http://localhost:8000/do
    - `CUSTOM_DOMAIN` overrides the default `dolelllc.com` used for canonical URLs, Open Graph, sitemap and `CNAME`
 3. Push to `main`.
 
-Until the domain is connected the site is served at `https://clintonkes.github.io/dolel/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` plus the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
+Until the domain is connected the site is served at `https://clintonkes.github.io/Tindal/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` plus the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
 
 To connect `dolelllc.com`, add DNS records at the registrar:
 - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
