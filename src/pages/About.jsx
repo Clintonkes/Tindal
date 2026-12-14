@@ -12,8 +12,8 @@ export default function About() {
         description={`${site.name} is a lawn care company based in Jamaica, Queens. How we work, what we care about, and why the edges matter on small city yards.`}
       />
 
-      {/* Typographic hero on straw with an offset photo pair. */}
-      <section aria-labelledby="about-title" className="stripes-straw relative overflow-hidden pb-20 pt-[132px] md:pb-28 md:pt-[168px]">
+      {/* Typographic hero on light stripes with an offset photo pair. */}
+      <section aria-labelledby="about-title" className="stripes-light relative overflow-hidden pb-20 pt-[132px] md:pb-28 md:pt-[168px]">
         <div className="frame">
           <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
           <h1 id="about-title" className="mt-8 max-w-5xl text-poster">

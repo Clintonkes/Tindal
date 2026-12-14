@@ -59,7 +59,6 @@ export const site = {
     loam: '#1C1B17', // ink: text and dark sections
     fog: '#ECEEE5', // canvas: page background
     fern: '#23483A', // the accent: buttons, links, the cut-line motif, feature panels
-    straw: '#D8C9A0', // warm secondary surface
   },
 
   fonts: {

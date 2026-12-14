@@ -25,8 +25,8 @@ export function AccordionItem({ q, a, defaultOpen = false, dark = false, heading
           <span>{q}</span>
           <span
             aria-hidden="true"
-            className={`chamfer mt-0.5 grid h-8 w-8 shrink-0 place-items-center transition-colors ${open ? 'text-fog' : dark ? 'text-fog' : 'text-loam'}`}
-            style={{ '--c': open ? '#23483A' : dark ? '#2A2822' : '#D8C9A0', '--cut': '7px' }}
+            className={`chamfer mt-0.5 grid h-8 w-8 shrink-0 place-items-center transition-colors text-fog`}
+            style={{ '--c': open ? '#23483A' : dark ? '#2A2822' : '#1C1B17', '--cut': '7px' }}
           >
             <Plus className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
           </span>

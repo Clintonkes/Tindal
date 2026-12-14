@@ -89,7 +89,7 @@ export default function Services() {
                 <Reveal delay={100} className="lg:col-span-6">
                   <div className="flex items-center gap-4">
                     <span className="num text-[3.25rem] leading-none text-loam/15">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="chamfer grid h-12 w-12 place-items-center text-loam" style={{ '--c': '#D8C9A0', '--cut': '10px' }}>
+                    <span className="chamfer grid h-12 w-12 place-items-center text-fog" style={{ '--c': '#23483A', '--cut': '10px' }}>
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                   </div>
@@ -115,7 +115,7 @@ export default function Services() {
         })}
       </div>
 
-      <section aria-labelledby="combo-title" className="stripes-straw py-20">
+      <section aria-labelledby="combo-title" className="stripes-light border-y border-rule py-20">
         <div className="frame grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
           <div>
             <Eyebrow className="text-loam">Not sure what you need?</Eyebrow>

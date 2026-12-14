@@ -2,7 +2,7 @@
 
 export function Callout({ title, children }) {
   return (
-    <aside className="chamfer !mt-10 p-6 sm:p-7" style={{ '--c': '#D8C9A0', '--cut': '18px' }}>
+    <aside className="chamfer !mt-10 border-l-4 border-fern p-6 sm:p-7" style={{ '--c': '#F7F8F3', '--cut': '18px' }}>
       <p className="eyebrow text-loam">{title}</p>
       <div className="mt-3 space-y-3 text-[1.02rem]">{children}</div>
     </aside>

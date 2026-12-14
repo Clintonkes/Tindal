@@ -68,8 +68,8 @@ export function CookieBanner() {
   return (
     <section
       aria-label="Cookie notice"
-      className="chamfer fixed bottom-24 left-3 right-3 z-50 max-w-[26rem] animate-rise p-5 text-loam shadow-[0_24px_60px_-24px_rgba(28,27,23,0.7)] sm:bottom-6 sm:left-6 sm:right-auto md:bottom-8 md:left-8"
-      style={{ '--c': '#D8C9A0', '--cut': '18px' }}
+      className="chamfer fixed bottom-24 left-3 right-3 z-50 max-w-[26rem] animate-rise border-l-4 border-fern p-5 text-loam shadow-[0_24px_60px_-24px_rgba(28,27,23,0.7)] sm:bottom-6 sm:left-6 sm:right-auto md:bottom-8 md:left-8"
+      style={{ '--c': '#F7F8F3', '--cut': '18px' }}
     >
       <p className="font-display text-[1.1rem] font-bold">A quick word on cookies</p>
       <p className="mt-1.5 text-[0.95rem]">

@@ -50,7 +50,7 @@ export default function Faq() {
                 </li>
               ))}
             </ul>
-            <div className="chamfer mt-8 hidden p-5 lg:block" style={{ '--c': '#D8C9A0', '--cut': '14px' }}>
+            <div className="chamfer mt-8 hidden border-l-4 border-fern p-5 lg:block" style={{ '--c': '#F7F8F3', '--cut': '14px' }}>
               <p className="font-display font-bold">Still wondering?</p>
               <a href={site.phoneHref} className="mt-2 flex items-center gap-2 font-semibold underline decoration-2 underline-offset-4 hover:text-fern">
                 <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}

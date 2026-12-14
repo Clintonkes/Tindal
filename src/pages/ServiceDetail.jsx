@@ -99,7 +99,7 @@ export default function ServiceDetail() {
               <Img {...s.detailPhoto} sizes="(min-width:1024px) 30vw, 100vw" className="clip-cut aspect-[4/5] w-full" />
               <div className="space-y-4">
                 {s.goodToKnow.map((g) => (
-                  <div key={g} className="chamfer flex gap-3 p-5" style={{ '--c': '#D8C9A0', '--cut': '14px' }}>
+                  <div key={g} className="chamfer flex gap-3 border-l-4 border-fern p-5" style={{ '--c': '#F7F8F3', '--cut': '14px' }}>
                     <Info className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                     <p className="text-[1rem]">{g}</p>
                   </div>

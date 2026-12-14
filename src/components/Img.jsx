@@ -32,7 +32,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       fetchpriority={priority ? 'high' : 'auto'}
       onError={() => setFailed(true)}
       style={style}
-      className={`bg-straw object-cover ${className}`}
+      className={`bg-paper object-cover ${className}`}
     />
   );
 }

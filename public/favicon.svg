@@ -2,6 +2,6 @@
   <path d="M0 0H37L48 11V48H0Z" fill="#23483A"/>
   <path d="M9 11H33V17.5H9Z" fill="#ECEEE5"/>
   <path d="M17.5 17.5H24.5V30L17.5 37Z" fill="#ECEEE5"/>
-  <path d="M27 37L35 29H39.5L31.5 37Z" fill="#9FD3A8"/>
+  <path d="M27 37L35 29H39.5L31.5 37Z" fill="#ECEEE5" opacity="0.55"/>
   <path d="M33.5 37L41.5 29H46L38 37Z" fill="#ECEEE5"/>
 </svg>

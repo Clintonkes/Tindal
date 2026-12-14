@@ -252,7 +252,7 @@ export default function Contact() {
             )}
           </div>
 
-          <aside aria-labelledby="hours-title" className="stripes-straw self-start p-7 sm:p-8">
+          <aside aria-labelledby="hours-title" className="stripes-light self-start border border-rule p-7 sm:p-8">
             <div className="flex items-center justify-between gap-4">
               <h2 id="hours-title" className="text-[1.6rem]">
                 Hours

@@ -117,7 +117,7 @@
     @apply btn text-loam;
   }
   .btn-light:hover {
-    --c: theme('colors.straw');
+    --c: #ffffff;
   }
   .btn-line {
     @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 border-b-2 border-current px-1 py-3 font-display text-[1rem] font-semibold leading-tight transition-colors duration-200;
@@ -155,8 +155,8 @@
     background-color: theme('colors.loam');
     background-image: repeating-linear-gradient(115deg, rgba(236, 238, 229, 0.045) 0 28px, transparent 28px 56px);
   }
-  .stripes-straw {
-    background-color: theme('colors.straw');
+  .stripes-light {
+    background-color: theme('colors.paper');
     background-image: repeating-linear-gradient(115deg, rgba(28, 27, 23, 0.05) 0 28px, transparent 28px 56px);
   }
   .cut-rule {

@@ -12,7 +12,7 @@ export default {
         // Tints derived from the five brand colours. Every text pairing used passes WCAG AA.
         paper: '#F7F8F3', // cards on fog
         rule: '#CBCFC0', // hairlines on fog and paper
-        muted: '#565A4F', // secondary text on fog and paper (not on straw)
+        muted: '#565A4F', // secondary text on fog and paper
         'loam-2': '#2A2822', // raised surfaces on loam
         'rule-dark': '#3E3B33', // hairlines on loam
         haze: '#B9BCB0', // secondary text on loam and fern

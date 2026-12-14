@@ -138,8 +138,8 @@ export default function Pricing() {
                   {plans.map((p, i) => (
                     <th key={p} scope="col" className="px-2 pb-4 text-center align-bottom">
                       <span
-                        className={`chamfer block px-3 py-4 font-display text-[1.05rem] font-bold ${i === 0 ? 'text-fog' : 'text-loam'}`}
-                        style={{ '--c': i === 0 ? '#23483A' : '#D8C9A0', '--cut': '12px' }}
+                        className={`chamfer block px-3 py-4 font-display text-[1.05rem] font-bold text-fog`}
+                        style={{ '--c': i === 0 ? '#23483A' : '#1C1B17', '--cut': '12px' }}
                       >
                         {p}
                         {i === 0 && <span className="mt-0.5 block text-[0.78rem] font-semibold uppercase tracking-label">Best value per visit</span>}

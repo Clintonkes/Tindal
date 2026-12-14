@@ -370,7 +370,7 @@ export default function Quote() {
               </h1>
               <p className="mt-6 max-w-xl text-[1.15rem] text-muted">{site.formSettings.quoteReplyPromise}</p>
               {result?.reference && (
-                <p className="chamfer mt-8 inline-block px-5 py-3" style={{ '--c': '#D8C9A0', '--cut': '10px' }}>
+                <p className="chamfer mt-8 inline-block px-5 py-3 text-fog" style={{ '--c': '#23483A', '--cut': '10px' }}>
                   Reference <strong className="num ml-1 text-[1.15rem]">{result.reference}</strong>
                 </p>
               )}
@@ -585,7 +585,7 @@ export default function Quote() {
                     </ul>
                   </div>
                   {d.notes && (
-                    <div className="mt-6 border-l-4 border-straw pl-4">
+                    <div className="mt-6 border-l-4 border-fern pl-4">
                       <p className="font-semibold">Your notes</p>
                       <p className="mt-1 whitespace-pre-line text-muted">{d.notes}</p>
                     </div>

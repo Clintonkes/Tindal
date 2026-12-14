@@ -11,7 +11,7 @@ Repository: https://github.com/Clintonkes/Tindal
 | | |
 | --- | --- |
 | Identity | Block-by-block lawn care for southeast Queens: an editorial field-notebook look where mowing stripes double as the city grid |
-| Palette | Three core colours: Fog `#ECEEE5` (light background) · Loam `#1C1B17` (black) · **Fern `#23483A`** (the accent: buttons, links, motif, feature panels). Supporting tints: Sprout `#9FD3A8` (Fern's light tint, for accent text and marks on black or green, where Fern itself is too dark to read) and Straw `#D8C9A0` (warm surface). Every text pairing used passes WCAG AA |
+| Palette | Three core colours: Fog `#ECEEE5` (light background) · Loam `#1C1B17` (black) · **Fern `#23483A`** (the accent: buttons, links, motif, feature panels). Supporting tints: Paper `#F7F8F3` (cards on the light background) and Sprout `#9FD3A8` (Fern’s light tint, only for accent text and marks on black or green, where Fern itself is too dark to read). Every text pairing used passes WCAG AA |
 | Type | Bricolage Grotesque (display) + Instrument Sans (body) |
 | Layout | Editorial · floating chamfered nav bar · diagonal hero · sharp shapes with one 45° chamfer ("blade cut") on the top-right corner |
 | Motif | The cut line: paired diagonal stripes like a freshly striped lawn. Used in eyebrows, list markers, the page-transition wipe, the ribbon, the progress bar, the loader, photo corners and the 404 |

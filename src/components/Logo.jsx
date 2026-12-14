@@ -8,13 +8,13 @@ import { site } from '@/config/site';
 export function LogoMark({ className = 'h-10 w-10', tone = 'dark' }) {
   const badge = tone === 'dark' ? '#23483A' : '#ECEEE5';
   const mark = tone === 'dark' ? '#ECEEE5' : '#23483A';
-  const cut = tone === 'dark' ? '#9FD3A8' : '#1C1B17';
+  const cut = tone === 'dark' ? '#ECEEE5' : '#1C1B17';
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
       <path d="M0 0H37L48 11V48H0Z" fill={badge} />
       <path d="M9 11H33V17.5H9Z" fill={mark} />
       <path d="M17.5 17.5H24.5V30L17.5 37Z" fill={mark} />
-      <path d="M27 37L35 29H39.5L31.5 37Z" fill={cut} />
+      <path d="M27 37L35 29H39.5L31.5 37Z" fill={cut} opacity={tone === 'dark' ? 0.55 : 1} />
       <path d="M33.5 37L41.5 29H46L38 37Z" fill={mark} />
     </svg>
   );

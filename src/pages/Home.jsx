@@ -204,12 +204,12 @@ function Year() {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // [label, start month index, end month index (inclusive), colour class]
   const bands = [
-    ['Spring cleanup', 2, 3, 'bg-straw text-loam'],
+    ['Spring cleanup', 2, 3, 'bg-loam text-fog'],
     ['Mowing & edging', 3, 10, 'bg-fern text-fog'],
     ['Beds & mulch', 3, 5, 'bg-loam text-fog'],
-    ['Hedges', 4, 8, 'bg-straw text-loam'],
-    ['Aerate & overseed', 7, 9, 'bg-sprout text-loam'],
-    ['Fall leaves', 9, 11, 'bg-loam text-fog'],
+    ['Hedges', 4, 8, 'bg-fern text-fog'],
+    ['Aerate & overseed', 7, 9, 'bg-loam text-fog'],
+    ['Fall leaves', 9, 11, 'bg-fern text-fog'],
   ];
   return (
     <section aria-labelledby="year-title" className="py-24 md:py-32">
@@ -257,7 +257,7 @@ function Year() {
 function GalleryTeaser() {
   const picks = [gallery[0], gallery[3], gallery[1], gallery[4]];
   return (
-    <section aria-labelledby="gallery-title" className="bg-straw/60 py-24 md:py-32">
+    <section aria-labelledby="gallery-title" className="border-y border-rule bg-paper py-24 md:py-32">
       <div className="frame">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead eyebrow="Gallery" id="gallery-title" title="The finish we work to." />

@@ -79,7 +79,7 @@ export default function Gallery() {
                   <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="clip-cut h-full w-full transition-transform duration-700 group-hover:scale-[1.05]" />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-loam/85 via-loam/30 to-transparent p-4 pt-14 text-fog">
                     <span>
-                      <span className="block text-[0.75rem] font-semibold uppercase tracking-label text-straw">{g.category}</span>
+                      <span className="block text-[0.75rem] font-semibold uppercase tracking-label text-haze">{g.category}</span>
                       <span className="block font-display text-[1.1rem] font-bold">{g.title}</span>
                     </span>
                     <Expand className="h-5 w-5 shrink-0 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
