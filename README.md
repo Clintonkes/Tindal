@@ -1,9 +1,8 @@
-# Dolel LLC
+# Tindal Holdings LLC
 
-Marketing site for **Dolel LLC**, a lawn care company at 4817 Harlow Blvd, Jacksonville, FL 32210 (Westside). Phone (904) 520-1018, email dolelllc@proton.me. Domain: https://dolelllc.com.
+Marketing site for **Tindal Holdings LLC**, a lawn care company at 12021 178th Pl, Jamaica, NY 11434 (southeast Queens). Phone (347) 777-3497, email htindalllc@gmail.com.
 
-- **Frontend**: React 18, Vite, React Router, Tailwind, react-helmet-async and lucide-react, in `src/`. Deployed to GitHub Pages by `.github/workflows/frontend.yml` on every push to `main`.
-- **Backend (optional)**: FastAPI and SQLAlchemy, in `backend/`. Stores quote requests and contact messages and sends emails. Deployable to Render from `render.yaml` and the `Dockerfile`. The site works without it (see Forms).
+Frontend only: React 18, Vite, React Router, Tailwind CSS, react-helmet-async and lucide-react. There is no backend, database or auth. GitHub Pages deploys it from `.github/workflows/frontend.yml` on every push to `main`.
 
 Repository: https://github.com/Clintonkes/Tindal
 
@@ -11,47 +10,38 @@ Repository: https://github.com/Clintonkes/Tindal
 
 | | |
 | --- | --- |
-| Identity | Westside Jacksonville after dark: live oaks, river tannin and late Florida sun. Dark premium, not green-and-white |
-| Palette | Canvas `#F6F2EA` · Ink `#1E2140` · Lagoon `#0A6A62` · Sand `#ECE4D4` · **Marigold `#F4B63F`** (the bold accent, never used as text on light backgrounds). Every text pairing passes WCAG AA |
-| Type | Montserrat (display and body) |
-| Layout | Light editorial bento · sticky ink top navigation with a "More" menu on desktop, sticky top bar and full-screen menu on mobile · bento hero · leaf shapes (top-left and bottom-right corners rounded) |
-| Motif | The leaf: in tags, list markers, the `.fronds` pattern, avatars, the loader and the 404 |
-| Logo | Round emblem: a marigold sun rising over a mown lawn, stripes running to the horizon, beside a spaced-capitals DOLEL wordmark: `src/components/Logo.jsx`, `public/favicon.svg` |
+| Identity | Block-by-block lawn care for southeast Queens: an editorial field-notebook look where mowing stripes double as the city grid |
+| Palette | Loam `#1C1B17` (ink) · Fog `#ECEEE5` (canvas) · Fern `#23483A` (deep primary) · Straw `#D8C9A0` (warm surface) · **Mower Orange `#F25A1E`** (bold accent; only as a background behind dark text, never as text on light). Every text pairing used passes WCAG AA |
+| Type | Bricolage Grotesque (display) + Instrument Sans (body) |
+| Layout | Editorial · floating chamfered nav bar · diagonal hero · sharp shapes with one 45° chamfer ("blade cut") on the top-right corner |
+| Motif | The cut line: paired diagonal stripes like a freshly striped lawn. Used in eyebrows, list markers, the page-transition wipe, the ribbon, the progress bar, the loader, photo corners and the 404 |
+| Logo | Chamfered badge with a "T" whose stem is mower orange, over two cut lines: `src/components/Logo.jsx`, `public/favicon.svg` |
 
 ## Where things live
 
 | What | File |
 | --- | --- |
-| Business details, colours, fonts, nav, hours, service area (used in the LocalBusiness schema), form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
-| Services (cards and `/services/:slug` pages) | `src/data/services.js` |
+| Business details, colours, fonts, nav, hours, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
+| Services (overview sections and `/services/:slug` pages) | `src/data/services.js` |
 | Photos, gallery, process, values, FAQ | `src/data/content.js` |
-| Blog posts | `src/data/posts.js` (metadata) and `src/data/postBodies.jsx` (article text) |
-| Form submission (the single submit function) | `src/lib/submitForm.js` |
-| Design tokens and component classes (`.leaf`, `.btn-*`, `.fronds`, `.tag`, `.field`) | `tailwind.config.js`, `src/index.css` |
-
-## Before launch: details to check
-
-The site shows no placeholder chips or [bracketed] text. Check these before launch:
-
-- **Office hours** in `site.hours` (currently Mon–Fri 7 am–6 pm, Sat 8 am–1 pm, Sun closed)
-- **FAQ answers** in `src/data/content.js`, especially the re-cut promise ("Tell us within a day or two and we come back to fix the area")
-
-The site deliberately has no placeholder chips, contract or payment FAQs, trust bar, review or testimonial sections, team or credentials sections, social links, service-areas page, or privacy and terms pages.
-
-Photos are verified Pexels images. Plan prices are deliberately not published: `/pricing` explains how quotes work.
+| Journal posts | `src/data/posts.js` (metadata) and `src/data/postBodies.jsx` (article text) |
+| Form submission (the single placeholder submit function) | `src/lib/submitForm.js` |
+| Design tokens and component classes (`.chamfer`, `.clip-cut`, `.btn-*`, `.eyebrow`, `.stripes`, `.tile`, `.input`) | `tailwind.config.js`, `src/index.css` |
 
 ## Routes
 
-`/`, `/about`, `/services`, `/services/:slug` (6 services), `/pricing`, `/gallery`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from `routes` in `src/config/site.js`.
+`/`, `/about`, `/services`, `/services/:slug` (6 services), `/pricing`, `/gallery`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, and a custom 404. The build generates `sitemap.xml` and `robots.txt` from `routes` in `src/config/site.js`.
 
 ## Forms
 
-Both forms validate in the browser, show a loading state and finish on a success screen. They go through `submitForm()` in `src/lib/submitForm.js`:
+The quote wizard (5 steps, progress bar, live summary) and the contact form both validate in the browser, show a loading state and end on a success screen. Both call `submitForm()` in `src/lib/submitForm.js`, which is a **placeholder**: it waits about a second and resolves. Nothing is sent or stored. To make submissions real, replace its body with a `fetch()` to a form service or API and keep the return shape `{ reference }`.
 
-- **`VITE_API_URL` not set**: placeholder mode. The function waits about a second and resolves successfully. Nothing is stored or sent.
-- **`VITE_API_URL` set**: the quote wizard posts to `/api/bookings` and the contact form to `/api/contacts`. Wizard answers without a dedicated column (property type, grass, condition, access, dogs, sprinklers, start, contact preference) are written into `notes`.
+## Details to confirm before launch
 
-Note: the local `.env` sets `VITE_API_URL=http://localhost:8000`, so local builds expect the backend to be running. Build with `VITE_API_URL= npm run build` to use placeholder mode.
+- **Hours** in `site.hours` are a sensible default (Mon–Fri 7 am–6 pm, Sat 8 am–2 pm, Sun closed). The brief left them blank.
+- **Service policies** in the copy: free walk-through and quote, clippings mulched by default, rain-day rescheduling, and leaves bagged for collection (FAQ, pricing table, service pages).
+
+The site deliberately has no trust bar, reviews or testimonials, team or credentials sections, founding-year or owner story, social links, service-areas page, or privacy and terms pages. Prices are not published: `/pricing` explains how quotes work.
 
 ## Local development
 
@@ -59,38 +49,12 @@ Note: the local `.env` sets `VITE_API_URL=http://localhost:8000`, so local build
 npm install
 npm run dev        # http://localhost:5173
 npm run lint
-npm run build && npm run preview   # http://localhost:4173
+npm run build      # outputs dist/
+npm run preview
 ```
 
-`vite preview` cannot load nested routes such as `/services/sod-installation` directly, because assets use relative URLs; open them from the home page, or as `/?/services/sod-installation` the way GitHub Pages serves them.
+## Deploy
 
-Backend:
+One build serves both https://clintonkes.github.io/Tindal/ and a custom domain root. Asset paths are relative, the router base is detected at runtime, and `public/404.html` redirects deep links back to `index.html`. To use a custom domain, set the repo variable `CUSTOM_DOMAIN` (e.g. `tindalholdings.com`). The workflow then writes a CNAME and uses it for canonical URLs and the sitemap. You can also set `site.deploy.domain` in `src/config/site.js`.
 
-```bash
-cd backend
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-ADMIN_PASSWORD=devpass123 uvicorn main:app --reload   # http://localhost:8000/docs
-```
-
-## Deploying
-
-### Frontend (GitHub Pages, works on github.io and a custom domain)
-
-1. Repo → Settings → Pages → Source: **GitHub Actions**.
-2. Repo → Settings → Secrets and variables → Actions → **Variables** (both optional):
-   - `VITE_API_URL` = the Render backend URL, e.g. `https://dolel-backend.onrender.com`. Leave unset for placeholder mode
-   - `CUSTOM_DOMAIN` overrides the default `dolelllc.com` used for canonical URLs, Open Graph, sitemap and `CNAME`
-3. Push to `main`.
-
-Until the domain is connected the site is served at `https://clintonkes.github.io/Tindal/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` plus the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
-
-To connect `dolelllc.com`, add DNS records at the registrar:
-- `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `CNAME` for `www`: `clintonkes.github.io`
-
-Then Settings → Pages → **Custom domain** → `dolelllc.com`, and tick **Enforce HTTPS** once the certificate is issued.
-
-### Backend (Render, optional)
-
-Render → New → Blueprint → pick this repo; it creates `dolel-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` (defaults to dolelllc@proton.me), and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://clintonkes.github.io`, `https://dolelllc.com` and `https://www.dolelllc.com` are already allowed for CORS; add any others via `CORS_ORIGINS`.
+Photos are Pexels images, hot-linked from `images.pexels.com`.

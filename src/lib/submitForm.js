@@ -1,82 +1,23 @@
 import { site } from '@/config/site';
 
-const { endpoints, timeoutMs, referencePrefix } = site.formSettings;
-const apiUrl = import.meta.env.VITE_API_URL || site.formSettings.apiUrl;
-
-export class SubmitError extends Error {
-  constructor(message, { status, fields } = {}) {
-    super(message);
-    this.name = 'SubmitError';
-    this.status = status;
-    this.fields = fields;
-  }
-}
-
-/** Pulls a readable message out of a FastAPI error body. */
-function describeError(status, body) {
-  if (status === 422 && Array.isArray(body?.detail)) {
-    const fields = {};
-    for (const item of body.detail) {
-      const key = item.loc?.[item.loc.length - 1];
-      if (key) fields[key] = item.msg;
-    }
-    const first = Object.keys(fields)[0];
-    return new SubmitError(
-      first === 'email' ? 'Please check the email address. The server could not accept it.' : 'Some details could not be accepted. Please check the form and try again.',
-      { status, fields },
-    );
-  }
-  return new SubmitError('Something went wrong on our side. Please try again, or call us directly.', { status });
-}
+const { simulatedDelayMs, referencePrefix } = site.formSettings;
 
 /**
- * The single submit point for every form on the site.
+ * The single submit point for every form on the site (quote wizard and
+ * contact form).
  *
- * type: 'quote'  → POST {apiUrl}/api/bookings  (backend/main.py create_booking)
- *       'contact'→ POST {apiUrl}/api/contacts  (backend/main.py create_contact)
+ * This is a placeholder: the site has no backend, so it waits briefly and
+ * resolves as if the request succeeded. To make submissions real, replace the
+ * body with a fetch() to a form service or API and keep the same return shape:
+ *   { reference?: string }
  *
- * When VITE_API_URL is not configured (backend not wired yet), the submission
- * is simulated and resolves successfully so visitors always see the success
- * screen. Nothing is stored or emailed in this mode. Set VITE_API_URL and
- * rebuild to send submissions to the backend.
+ * @param {'quote' | 'contact'} type  which form is submitting
+ * @param {object} payload            the validated form values
  */
 export async function submitForm(type, payload) {
-  const path = endpoints[type];
-  if (!path) throw new SubmitError(`Unknown form type: ${type}`);
-
-  if (!apiUrl) {
-    if (import.meta.env.DEV) console.info(`[Dolel] ${type} submission (no backend; set VITE_API_URL to send for real)`, payload);
-    await new Promise((r) => setTimeout(r, 1100));
-    return { demo: true, reference: type === 'quote' ? `${referencePrefix}${Date.now().toString().slice(-9)}` : undefined };
-  }
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let res;
-  try {
-    res = await fetch(`${apiUrl.replace(/\/+$/, '')}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-  } catch (err) {
-    throw new SubmitError(
-      err.name === 'AbortError'
-        ? 'The request timed out. Please try again in a moment, or call us directly.'
-        : 'We could not reach our server. Check your connection and try again, or call us directly.',
-      { status: 0 },
-    );
-  } finally {
-    clearTimeout(timer);
-  }
-
-  let body = null;
-  try {
-    body = await res.json();
-  } catch {
-    /* empty or non-JSON body */
-  }
-  if (!res.ok) throw describeError(res.status, body);
-  return body ?? {};
+  if (import.meta.env.DEV) console.info(`[Tindal] ${type} form (placeholder submit, nothing is sent)`, payload);
+  await new Promise((resolve) => setTimeout(resolve, simulatedDelayMs));
+  return {
+    reference: `${referencePrefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`,
+  };
 }

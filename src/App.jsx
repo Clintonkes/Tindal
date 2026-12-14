@@ -40,7 +40,7 @@ if (typeof window !== 'undefined') {
 
 function PageFallback() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
+    <div className="flex min-h-[70vh] items-center justify-center" role="status" aria-live="polite">
       <span className="loader" aria-hidden="true" />
       <span className="sr-only">Loading page…</span>
     </div>

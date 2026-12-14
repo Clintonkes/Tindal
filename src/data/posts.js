@@ -1,31 +1,32 @@
+import { postSlugs } from '@/config/site';
 import { photos } from './content';
-import { MowingHeightPost, WateringPost } from './postBodies';
 
-/**
- * Lawn notes (blog). Slugs must match postSlugs in src/config/site.js.
- * Bodies live in postBodies.jsx as JSX, so posts can use real tables and links.
- */
+/** Journal post metadata. Bodies live in postBodies.jsx, keyed by slug. */
 export const posts = [
   {
-    slug: 'mowing-height-jacksonville-grass-types',
-    title: 'How high to mow each Jacksonville grass, and why it matters more than fertilizer',
-    excerpt: 'Most brown, thin and weedy lawns on the First Coast are cut too short. Here are the heights that keep St. Augustine, Zoysia, Bahia, Centipede and Bermuda thick.',
-    date: '2026-11-18',
-    readTime: '6 min read',
-    category: 'Mowing',
-    photo: photos.slopeMower,
-    Body: MowingHeightPost,
+    slug: 'september-aeration-overseeding',
+    title: 'Why September is the month to aerate and overseed',
+    excerpt:
+      'Warm soil, cooling air and two months before frost: the short window when a thin Queens lawn can be rebuilt for the cost of seed. Here is how to use it.',
+    date: '2026-08-18',
+    readMinutes: 7,
+    topic: 'Seasonal',
+    photo: photos.soilHands,
   },
   {
-    slug: 'watering-days-jacksonville-lawns',
-    title: 'Watering a Jacksonville lawn: your allowed days, how much, and how to tell if it is enough',
-    excerpt: 'Northeast Florida limits lawn watering to set days that change with daylight saving time. How to set the timer, how much to put down, and the signs your lawn actually wants water.',
-    date: '2026-12-02',
-    readTime: '7 min read',
-    category: 'Irrigation',
-    photo: photos.sprinklerLow,
-    Body: WateringPost,
+    slug: 'mowing-height-one-third-rule',
+    title: 'Mow high: the one-third rule for Queens lawns',
+    excerpt:
+      'The cheapest fix for a lawn that browns out every July is not fertilizer or more water. It is raising the mower deck and following one simple rule.',
+    date: '2026-05-12',
+    readMinutes: 6,
+    topic: 'Mowing',
+    photo: photos.mowerWheels,
   },
 ];
 
-export const postBySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
+if (import.meta.env.DEV && [...posts.map((p) => p.slug)].sort().join() !== [...postSlugs].sort().join()) {
+  console.warn('posts.js and postSlugs in site.js are out of sync');
+}
+
+export const postBySlug = (slug) => posts.find((p) => p.slug === slug);

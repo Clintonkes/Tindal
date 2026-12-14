@@ -1,125 +1,140 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CalendarDays } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { CtaPanel, Eyebrow, PageHeader, Reveal } from '@/components/ui';
+import { Crumbs, CtaBand, Eyebrow, Reveal } from '@/components/ui';
+import { site } from '@/config/site';
+import { photos } from '@/data/content';
 import { services } from '@/data/services';
-import { serviceIcon } from '@/data/icons';
 
-/** What people notice in the yard, and which service fixes it. */
-const symptoms = [
-  { see: 'Grass over the curb, ragged edges along the drive', slug: 'mowing-edging' },
-  { see: 'Hedges covering windows or bare at the bottom', slug: 'shrub-hedge-trimming' },
-  { see: 'Weeds winning in the beds, mulch faded grey', slug: 'mulch-bed-care' },
-  { see: 'Bare or dead patches that never fill back in', slug: 'sod-installation' },
-  { see: 'Fronds, limbs and leaves everywhere after a storm', slug: 'yard-storm-cleanup' },
-  { see: 'Brown stripes, wet spots or spray hitting the street', slug: 'irrigation-checks' },
+const visit = [
+  ['Edge', 'Walks, drive, curb'],
+  ['Mow', 'Around 3 inches'],
+  ['Trim', 'Fences, walls, beds'],
+  ['Clean', 'Every hard surface'],
 ];
 
 export default function Services() {
-  const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
   return (
     <>
       <Seo
         title="Lawn Care Services"
-        description="Mowing and edging, shrub and hedge trimming, mulch and bed care, sod installation, yard and storm cleanup and irrigation checks for Jacksonville homes. Dolel LLC, Westside Jacksonville."
-      />
-      <PageHeader
-        eyebrow="Services"
-        title={
-          <>
-            Everything a Jacksonville yard needs, <span className="text-lagoon">nothing it doesn’t.</span>
-          </>
-        }
-        lede="Six services, priced separately or rolled into one visit. Start with what the yard needs today and add the rest when it makes sense."
+        description="Mowing and edging, hedges and shrubs, spring and fall cleanups, aeration and overseeding, beds and mulch, and sod and lawn repair in Jamaica and southeast Queens."
       />
 
-      <section aria-labelledby="all-services" className="frame py-20 sm:py-24">
-        <h2 id="all-services" className="sr-only">
-          All services
-        </h2>
-        <ul className="grid gap-6 md:grid-cols-2">
-          {services.map((s, i) => {
-            const Icon = serviceIcon(s.icon);
-            return (
-              <Reveal as="li" key={s.slug} delay={String(i % 2)} className={i === 0 ? 'md:col-span-2' : ''}>
-                <Link
-                  to={`/services/${s.slug}`}
-                  className={`leaf leaf-lg group grid h-full overflow-hidden transition-colors hover:[--c:#ECE4D4] ${i === 0 ? 'md:grid-cols-2' : ''}`}
-                >
-                  <div className={`relative overflow-hidden ${i === 0 ? 'min-h-[280px]' : 'aspect-[16/9]'}`}>
-                    <Img
-                      src={s.photo.src}
-                      alt={s.photo.alt}
-                      sizes="(min-width:768px) 42vw, 100vw"
-                      className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="flex flex-col p-7 sm:p-9">
-                    <div className="flex items-center justify-between">
-                      <span className="grid h-12 w-12 place-items-center bg-canvas text-lagoon">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </span>
-                      <span className="font-display text-sm font-semibold text-muted">{s.no} / 06</span>
-                    </div>
-                    <h3 className="mt-6 text-[1.9rem] group-hover:text-lagoon">{s.name}</h3>
-                    <p className="mt-3 text-muted">{s.summary}</p>
-                    <ul className="ticks mt-6 text-[0.98rem]">
-                      {s.includes.slice(0, 3).map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                    <span className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-lagoon">
-                      Details and schedule <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section aria-labelledby="matcher-title" className="on-dark py-20 sm:py-28">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <Eyebrow>Not sure what to ask for?</Eyebrow>
-            <h2 id="matcher-title" className="mt-5 text-[2.4rem] sm:text-[3rem]">
-              Start with what you see.
-            </h2>
-            <p className="mt-5 text-mist">Find the line that sounds like your yard. If it is more than one, that is normal: we combine them into one visit.</p>
-          </Reveal>
-          <Reveal delay="1" className="lg:col-span-8">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">Yard problems and the service that fixes each</caption>
-              <thead>
-                <tr className="border-b-2 border-canvas">
-                  <th scope="col" className="py-3 pr-4 font-display text-lg font-semibold">What you see</th>
-                  <th scope="col" className="py-3 font-display text-lg font-semibold">What fixes it</th>
-                </tr>
-              </thead>
-              <tbody>
-                {symptoms.map((row) => (
-                  <tr key={row.slug} className="border-b border-line-dark">
-                    <td className="py-4 pr-6 align-top">{row.see}</td>
-                    <td className="py-4 align-top">
-                      <Link to={`/services/${row.slug}`} className="link-u whitespace-nowrap font-semibold">
-                        {bySlug[row.slug].name}
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
+      {/* Dark hero with a jump index of every service. */}
+      <section aria-labelledby="services-title" className="on-dark relative overflow-hidden pb-16 pt-[132px] md:pt-[168px]">
+        <div className="absolute inset-y-0 right-0 hidden w-[38%] lg:block" aria-hidden="true">
+          <Img src={photos.dew.src} alt="" sizes="38vw" className="h-full w-full opacity-60 [clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]" priority />
+        </div>
+        <div className="frame relative">
+          <Crumbs dark items={[{ label: 'Home', to: '/' }, { label: 'Services' }]} />
+          <h1 id="services-title" className="mt-8 max-w-3xl text-poster">
+            Everything a <span className="text-orange">city yard</span> needs.
+          </h1>
+          <p className="mt-7 max-w-xl text-[1.15rem] text-haze">
+            Weekly care on a route, plus the seasonal jobs that keep a lawn thick and the beds sharp. Pick one, or let us build a season around your
+            yard.
+          </p>
+          <nav aria-label="Jump to a service" className="mt-12">
+            <ul className="flex flex-wrap gap-2">
+              {services.map((s, i) => (
+                <li key={s.slug}>
+                  <a
+                    href={`#${s.slug}`}
+                    className="chamfer inline-flex min-h-[44px] items-center gap-2 px-4 text-[0.95rem] font-semibold text-fog transition-colors hover:text-orange"
+                    style={{ '--c': '#2A2822', '--cut': '8px' }}
+                  >
+                    <span className="num text-[0.8rem] text-haze">{String(i + 1).padStart(2, '0')}</span>
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
-      <CtaPanel
-        title="Rather we just take a look?"
-        body="A walk-through is free, takes about twenty minutes, and ends with a written price for exactly what the yard needs."
-        primary={{ to: '/quote', label: 'Book a walk-through' }}
-      />
+      {/* The regular visit, as four beats. */}
+      <section aria-labelledby="visit-title" className="border-b border-rule bg-paper">
+        <div className="frame grid gap-6 py-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
+          <h2 id="visit-title" className="font-display text-[1.3rem] font-bold">
+            Every regular visit
+          </h2>
+          <ol className="grid grid-cols-2 gap-px bg-rule md:grid-cols-4">
+            {visit.map(([t, d], i) => (
+              <li key={t} className="bg-paper px-4 py-3">
+                <span className="num text-[0.85rem] text-ember">{String(i + 1).padStart(2, '0')}</span>
+                <p className="font-display text-[1.25rem] font-bold">{t}</p>
+                <p className="text-[0.92rem] text-muted">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* One editorial section per service, alternating sides. */}
+      <div className="py-12 md:py-20">
+        {services.map((s, i) => {
+          const Icon = s.icon;
+          const flip = i % 2 === 1;
+          return (
+            <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-title`} className="scroll-mt-28 py-12 md:py-16">
+              <div className="frame grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+                <Reveal className={`lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}>
+                  <Link to={`/services/${s.slug}`} tabIndex={-1} aria-hidden="true" className="group block overflow-hidden">
+                    <Img {...s.photo} alt="" sizes="(min-width:1024px) 46vw, 100vw" className="clip-cut-lg aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                  </Link>
+                </Reveal>
+                <Reveal delay={100} className="lg:col-span-6">
+                  <div className="flex items-center gap-4">
+                    <span className="num text-[3.25rem] leading-none text-loam/15">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="chamfer grid h-12 w-12 place-items-center text-loam" style={{ '--c': '#D8C9A0', '--cut': '10px' }}>
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h2 id={`${s.slug}-title`} className="mt-5 text-title">
+                    {s.name}
+                  </h2>
+                  <p className="mt-4 text-[1.12rem] text-muted">{s.lede}</p>
+                  <ul className="cut-list mt-6 space-y-2.5">
+                    {s.includes.slice(0, 3).map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 flex items-center gap-2 text-[0.95rem] text-muted">
+                    <CalendarDays className="h-4 w-4 text-ember" aria-hidden="true" /> {s.season} · {s.cadence}
+                  </p>
+                  <Link to={`/services/${s.slug}`} className="btn-dark mt-8">
+                    {s.name}: full details <ArrowRight className="arrow" aria-hidden="true" />
+                  </Link>
+                </Reveal>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <section aria-labelledby="combo-title" className="stripes-straw py-20">
+        <div className="frame grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
+          <div>
+            <Eyebrow className="text-loam">Not sure what you need?</Eyebrow>
+            <h2 id="combo-title" className="mt-4 text-title">
+              Tell us what bothers you about the yard. We will tell you what fixes it.
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-4 md:justify-end">
+            <Link to="/quote" className="btn-dark">
+              Start a quote <ArrowRight className="arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/pricing" className="btn-line text-loam hover:text-fern">
+              How pricing works
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand title={`Call ${site.phoneDisplay} or start online.`} text="A free walk-through, a written quote, and your yard on the route." />
     </>
   );
 }

@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { sized, srcSet } from '@/lib/img';
 
 /**
- * Responsive photo. Lazy by default; pass priority for above-the-fold images.
- * If a photo ever fails to load it becomes a striped fronds panel with the same
- * accessible name, so the layout never shows a broken image.
+ * Responsive Pexels photo. Lazy by default; pass priority for above-the-fold
+ * images. If a photo ever fails to load it becomes a striped fern panel with
+ * the same accessible name, so the layout never shows a broken image.
  */
 export default function Img({ src, alt, sizes = '100vw', className = '', priority = false, width = 1600, height = 1067, style }) {
   const [failed, setFailed] = useState(false);
@@ -15,7 +15,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
         style={style}
-        className={`fronds ${className}`}
+        className={`stripes ${className}`}
       />
     );
   }
@@ -32,7 +32,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       fetchpriority={priority ? 'high' : 'auto'}
       onError={() => setFailed(true)}
       style={style}
-      className={`bg-paper object-cover ${className}`}
+      className={`bg-straw object-cover ${className}`}
     />
   );
 }

@@ -9,41 +9,42 @@ export default {
     extend: {
       colors: {
         ...site.colors,
-        // Tints derived from the five brand colours. Every text pairing passes WCAG AA.
-        paper: '#FFFDF8', // cards on canvas
-        line: '#DCD2BF', // hairlines on canvas and sand
-        muted: '#575B74', // secondary text on canvas, sand and paper
-        'ink-2': '#2B2F55', // cards on ink
-        'line-dark': '#3B4070', // hairlines on ink
-        mist: '#BBBED6', // secondary text on ink
-        'lagoon-deep': '#07524C', // lagoon hover
-        'lagoon-soft': '#7FD8CC', // lagoon text on ink
-        alert: '#B42318', // errors on light
-        'alert-soft': '#FFA28C', // errors on ink
+        // Tints derived from the five brand colours. Every text pairing used passes WCAG AA.
+        paper: '#F7F8F3', // cards on fog
+        rule: '#CBCFC0', // hairlines on fog and paper
+        muted: '#565A4F', // secondary text on fog and paper (not on straw)
+        'loam-2': '#2A2822', // raised surfaces on loam
+        'rule-dark': '#3E3B33', // hairlines on loam
+        haze: '#B9BCB0', // secondary text on loam and fern
+        'fern-deep': '#1A372C', // fern hover
+        sprout: '#9FD3A8', // fern-family text on loam and fern
+        ember: '#B5400F', // orange-family text on fog and paper
+        'orange-deep': '#D9480F', // orange hover
+        alert: '#B3261E', // errors on light
+        'alert-soft': '#FF9B85', // errors on dark
       },
       fontFamily: {
         display: [`"${site.fonts.display}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: [`"${site.fonts.body}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
-      maxWidth: { frame: '78rem', prose: '42rem' },
-      letterSpacing: { tag: '0.16em' },
+      maxWidth: { frame: '82rem', prose: '40rem' },
+      letterSpacing: { label: '0.14em' },
       fontSize: {
-        giant: ['clamp(2.5rem, 5.6vw, 5.4rem)', { lineHeight: '1', letterSpacing: '-0.035em' }],
-        mega: ['clamp(2.2rem, 4.6vw, 4.25rem)', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
-        huge: ['clamp(1.9rem, 3.4vw, 3.1rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        poster: ['clamp(2.75rem, 7.2vw, 7rem)', { lineHeight: '0.92', letterSpacing: '-0.04em' }],
+        headline: ['clamp(2.25rem, 4.8vw, 4.5rem)', { lineHeight: '0.98', letterSpacing: '-0.035em' }],
+        title: ['clamp(1.85rem, 3.2vw, 3rem)', { lineHeight: '1.04', letterSpacing: '-0.03em' }],
       },
-      borderRadius: { leaf: '2rem', 'leaf-sm': '0.9rem' },
       keyframes: {
-        rise: { from: { opacity: '0', transform: 'translateY(14px)' }, to: { opacity: '1', transform: 'none' } },
+        rise: { from: { opacity: '0', transform: 'translateY(18px)' }, to: { opacity: '1', transform: 'none' } },
         fade: { from: { opacity: '0' }, to: { opacity: '1' } },
-        grow: { from: { transform: 'scaleX(0)' }, '60%': { transform: 'scaleX(1)', opacity: '1' }, to: { transform: 'scaleX(1)', opacity: '0' } },
-        sway: { '0%,100%': { transform: 'rotate(-8deg)' }, '50%': { transform: 'rotate(8deg)' } },
+        wipe: { '0%': { transform: 'translateX(-101%)' }, '45%,55%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(101%)' } },
+        ribbon: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
       },
       animation: {
-        rise: 'rise 0.6s cubic-bezier(0.2,0.8,0.2,1) both',
+        rise: 'rise 0.7s cubic-bezier(0.2,0.8,0.2,1) both',
         fade: 'fade 0.25s ease-out both',
-        grow: 'grow 0.8s cubic-bezier(0.6,0,0.2,1) both',
-        sway: 'sway 1.4s ease-in-out infinite',
+        wipe: 'wipe 0.9s cubic-bezier(0.7,0,0.3,1) both',
+        ribbon: 'ribbon 45s linear infinite',
       },
     },
   },

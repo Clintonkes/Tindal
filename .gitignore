@@ -8,12 +8,6 @@ node_modules/
 # Build output
 dist/
 
-# Python
-backend/venv/
-backend/__pycache__/
-*.pyc
-backend/*.db
-
 # Editor directories and files
 .vscode/
 .idea/
@@ -39,3 +33,6 @@ pnpm-debug.log*
 # Local-only build brief (kept out of the repo)
 prompt.md
 prompt
+
+# Leftover local backend files from the old project (not part of this site)
+backend/

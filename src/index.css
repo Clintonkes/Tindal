@@ -3,189 +3,325 @@
 @tailwind utilities;
 
 /*
- * Dolel design system
- * Layout: light editorial with bento grids. Nav: fixed side rail (top bar on
- * mobile). Hero: bento. Shapes: organic "leaf" corners (top-left and
- * bottom-right rounded, the other two nearly square).
- * Signature motif: the leaf, in the logo, tags, bullets, cards, buttons,
- * section patterns, the loader and the 404 page.
+ * Tindal design language
+ *  - Shapes: sharp, with one 45° chamfer (the "blade cut") on the top-right corner.
+ *  - Motif: the cut line, paired diagonal stripes like a freshly striped lawn.
+ *    It shows up in eyebrows, list markers, dividers, photo corners, the loader and the 404.
  */
 
 @layer base {
+  :root {
+    --focus: theme('colors.fern');
+    --cut: 14px;
+  }
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
-    background: theme('colors.canvas');
+    scroll-padding-top: 7rem;
   }
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
-    font-size: 1rem;
-    line-height: 1.7;
+    @apply bg-fog font-sans text-[1.0625rem] leading-relaxed text-loam antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 {
-    @apply font-display font-bold;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    text-wrap: balance;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold text-balance;
+    font-optical-sizing: auto;
   }
-  p { text-wrap: pretty; }
-  ::selection { @apply bg-marigold text-ink; }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-orange text-loam;
+  }
   :focus-visible {
-    outline: 3px solid theme('colors.lagoon');
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
-  .on-dark :focus-visible { outline-color: theme('colors.marigold'); }
-  .focus-on-accent :focus-visible, .on-dark .focus-on-accent :focus-visible { outline-color: theme('colors.ink'); }
-  .on-dark .focus-on-light :focus-visible { outline-color: theme('colors.lagoon'); }
-  img { max-width: 100%; }
-  [hidden] { display: none !important; }
+  .on-dark {
+    --focus: theme('colors.orange');
+  }
+  img {
+    @apply max-w-full;
+  }
 }
 
 @layer components {
-  .frame { @apply mx-auto w-full max-w-frame px-5 sm:px-8 lg:px-12; }
-
-  /* Dark sections: ink background, cream text. */
-  .on-dark { @apply bg-ink text-canvas; }
-
-  /* Small uppercase tag, led by a leaf. */
-  .tag {
-    @apply inline-flex items-center gap-2.5 font-sans text-[0.72rem] font-bold uppercase tracking-tag text-lagoon;
+  .frame {
+    @apply mx-auto w-full max-w-frame px-5 sm:px-8 lg:px-10;
   }
-  .tag::before {
-    content: '';
-    @apply inline-block h-3.5 w-3.5 shrink-0 bg-marigold;
-    border-radius: 0 100% 0 100%;
+  .on-dark {
+    @apply bg-loam text-fog;
   }
-  .on-dark .tag { @apply text-lagoon-soft; }
 
-  /* The leaf shape. --c sets the fill, --r the size of the rounded corners. */
-  .leaf {
-    --r: 1.25rem;
-    --c: theme('colors.paper');
-    background-color: var(--c);
-    border-radius: var(--r) 0.3rem var(--r) 0.3rem;
+  /* ── Chamfered surfaces. Drawn with a gradient (not clip-path) so focus rings and shadows still show. ── */
+  .chamfer {
+    background: linear-gradient(225deg, transparent var(--cut), var(--c, theme('colors.paper')) calc(var(--cut) + 0.5px));
   }
-  .on-dark .leaf { --c: theme('colors.ink-2'); }
-  .leaf-lg { --r: 2rem; }
-  .leaf-xl { --r: 3.25rem; }
-  .clip-leaf { border-radius: var(--r, 2rem) 0.35rem var(--r, 2rem) 0.35rem; overflow: hidden; }
+  /* Photos are clipped: the cut corner is a real cut. */
+  .clip-cut {
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .clip-cut-lg {
+    --cut: 44px;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
 
-  /* Buttons: small leaves. */
+  /* ── Buttons ── */
   .btn {
-    @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 px-6 py-3 text-[0.95rem] font-bold transition-[background-color,color,transform] duration-200;
-    border-radius: 1rem 0.25rem 1rem 0.25rem;
-    border: 2px solid transparent;
+    --cut: 10px;
+    @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 px-6 py-3 font-display text-[1rem] font-semibold leading-tight tracking-[-0.01em] transition duration-200 ease-out;
+    background: linear-gradient(225deg, transparent var(--cut), var(--c) calc(var(--cut) + 0.5px));
   }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary { @apply btn bg-lagoon text-paper hover:bg-lagoon-deep; }
-  .btn-ink { @apply btn bg-ink text-canvas hover:bg-lagoon hover:text-paper; }
-  .btn-light { @apply btn bg-canvas text-ink hover:bg-marigold; }
-  .btn-marigold { @apply btn bg-marigold text-ink hover:bg-canvas; }
-  .btn-outline { @apply btn border-ink text-ink hover:bg-ink hover:text-canvas; }
-  .btn-ghost {
-    @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 px-0.5 py-2 text-[0.95rem] font-bold text-lagoon transition-colors hover:text-ink;
-    background: linear-gradient(theme('colors.marigold'), theme('colors.marigold')) left bottom / 100% 3px no-repeat;
+  .btn svg {
+    @apply h-[1.1em] w-[1.1em] shrink-0 transition-transform duration-200;
   }
-  .on-dark .btn-ghost { @apply text-lagoon-soft hover:text-canvas; }
-  .btn svg, .btn-ghost svg { @apply h-[1.1em] w-[1.1em] shrink-0 transition-transform duration-200; }
-  .btn:hover svg.arrow, .btn-ghost:hover svg.arrow { transform: translateX(4px); }
-  @media (forced-colors: active) {
-    .btn { border-color: ButtonText; }
+  .btn:hover svg.arrow {
+    transform: translateX(3px);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    --c: theme('colors.orange');
+    @apply btn text-loam;
+  }
+  .btn-primary:hover {
+    --c: #ff7a45;
+  }
+  .btn-dark {
+    --c: theme('colors.loam');
+    @apply btn text-fog;
+  }
+  .btn-dark:hover {
+    --c: theme('colors.fern');
+  }
+  .btn-fern {
+    --c: theme('colors.fern');
+    @apply btn text-fog;
+  }
+  .btn-fern:hover {
+    --c: theme('colors.fern-deep');
+  }
+  .btn-light {
+    --c: theme('colors.fog');
+    @apply btn text-loam;
+  }
+  .btn-light:hover {
+    --c: theme('colors.straw');
+  }
+  .btn-line {
+    @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 border-b-2 border-current px-1 py-3 font-display text-[1rem] font-semibold leading-tight transition-colors duration-200;
+  }
+  .btn-line svg {
+    @apply h-[1.1em] w-[1.1em] transition-transform duration-200;
+  }
+  .btn-line:hover svg {
+    transform: translateX(3px);
   }
 
-  .link-u {
-    @apply underline decoration-marigold decoration-[3px] underline-offset-[5px] transition-colors hover:text-lagoon;
+  /* ── Labels ── */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-sans text-[0.78rem] font-semibold uppercase tracking-label;
   }
-  .on-dark .link-u { @apply hover:text-marigold; }
-
-  /* Leaf pattern fills. */
-  .fronds {
-    background-color: theme('colors.sand');
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M10 34C10 20 20 10 34 10C34 24 24 34 10 34Z' fill='%230A6A62' fill-opacity='.13'/%3E%3C/svg%3E");
-  }
-  .fronds-dark {
-    background-color: theme('colors.ink-2');
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M10 34C10 20 20 10 34 10C34 24 24 34 10 34Z' fill='%23F4B63F' fill-opacity='.16'/%3E%3C/svg%3E");
-  }
-  .fronds-accent { background-color: theme('colors.marigold'); }
-
-  /* Bullet list with leaf markers. */
-  .ticks { @apply space-y-3; }
-  .ticks > li { @apply relative pl-7; }
-  .ticks > li::before {
+  .eyebrow::before {
     content: '';
-    @apply absolute left-0 top-[0.5em] h-3 w-3 bg-lagoon;
-    border-radius: 0 100% 0 100%;
+    @apply inline-block h-3.5 w-[18px] shrink-0;
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.orange') 22% 44%, transparent 44% 58%, theme('colors.orange') 58% 80%, transparent 80%);
   }
-  .on-dark .ticks > li::before { @apply bg-marigold; }
-
-  /* Form fields. Light by default; .on-dark forms use ink-2. */
-  .field-label { @apply mb-2 block text-[0.92rem] font-bold; }
-  .field {
-    @apply block w-full border-2 border-line bg-paper px-4 py-3 text-ink placeholder:text-muted/70 transition-colors;
-    min-height: 52px;
-    border-radius: 0.9rem 0.2rem 0.9rem 0.2rem;
+  .num {
+    @apply font-display font-bold tabular-nums tracking-tight;
   }
-  .field:hover { @apply border-muted/50; }
-  .field:focus { @apply border-lagoon outline-none ring-4 ring-lagoon/20; }
-  .field[aria-invalid='true'] { @apply border-alert; }
-  .on-dark .field { @apply border-line-dark bg-ink-2 text-canvas placeholder:text-mist/70; }
-  .on-dark .field:hover { @apply border-mist/60; }
-  .on-dark .field:focus { @apply border-marigold ring-marigold/25; }
-  .on-dark .field[aria-invalid='true'] { @apply border-alert-soft; }
-  select.field {
-    @apply appearance-none pr-10;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23575B74' stroke-width='2'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
+
+  /* ── The cut-line motif as a surface pattern ── */
+  .stripes {
+    background-color: theme('colors.fern');
+    background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 28px, transparent 28px 56px);
   }
-  .field-error { @apply mt-2 flex items-start gap-1.5 text-sm font-semibold text-alert; }
-  .on-dark .field-error { @apply text-alert-soft; }
-
-  /* Choice tiles (radio/checkbox cards in the quote wizard, which sits on ink). */
-  .choice {
-    @apply relative flex min-h-[56px] cursor-pointer items-center gap-3 border-2 border-line-dark bg-ink-2 px-4 py-3 text-canvas transition-colors hover:border-mist;
-    border-radius: 0.9rem 0.2rem 0.9rem 0.2rem;
+  .stripes-loam {
+    background-color: theme('colors.loam');
+    background-image: repeating-linear-gradient(115deg, rgba(236, 238, 229, 0.045) 0 28px, transparent 28px 56px);
   }
-  .choice:has(input:checked) { @apply border-marigold bg-canvas text-ink; }
-  .choice:has(input:focus-visible) { outline: 3px solid theme('colors.marigold'); outline-offset: 2px; }
-  .choice input { @apply sr-only; }
+  .stripes-straw {
+    background-color: theme('colors.straw');
+    background-image: repeating-linear-gradient(115deg, rgba(28, 27, 23, 0.05) 0 28px, transparent 28px 56px);
+  }
+  .cut-rule {
+    @apply h-2.5 w-full;
+    background-image: repeating-linear-gradient(115deg, theme('colors.loam') 0 2px, transparent 2px 9px);
+    opacity: 0.22;
+  }
+  .on-dark .cut-rule,
+  .cut-rule-light {
+    background-image: repeating-linear-gradient(115deg, theme('colors.fog') 0 2px, transparent 2px 9px);
+    opacity: 0.2;
+  }
 
-  /* Long-form article text. */
-  .prose-dolel { @apply max-w-prose text-[1.05rem] leading-[1.8]; }
-  .prose-dolel > * + * { @apply mt-5; }
-  .prose-dolel h2 { @apply mt-12 text-[1.7rem]; }
-  .prose-dolel h3 { @apply mt-8 text-[1.25rem]; }
-  .prose-dolel table { @apply w-full border-collapse text-left text-[0.95rem]; }
-  .prose-dolel th { @apply border-b-2 border-ink py-2 pr-4 font-bold; }
-  .prose-dolel td { @apply border-b border-line py-2.5 pr-4 align-top; }
+  /* List marker: two short blade cuts. */
+  .cut-list > li {
+    @apply relative pl-8;
+  }
+  .cut-list > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.5em] h-3 w-[16px];
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.orange') 22% 44%, transparent 44% 58%, theme('colors.orange') 58% 80%, transparent 80%);
+  }
 
-  /* Page-level loader: a leaf swaying. */
+  /* ── Forms ── */
+  .label {
+    @apply mb-1.5 block font-display text-[0.98rem] font-semibold;
+  }
+  .input {
+    @apply block min-h-[50px] w-full border-0 border-b-2 border-loam/35 bg-paper px-4 py-3 text-[1rem] text-loam placeholder:text-muted/80 transition-colors;
+  }
+  .input:hover {
+    @apply border-loam/60;
+  }
+  .input:focus {
+    @apply border-fern bg-white;
+    outline: 3px solid var(--focus);
+    outline-offset: 0;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-alert;
+  }
+  .on-dark .input {
+    @apply border-fog/35 bg-loam-2 text-fog placeholder:text-haze/80;
+  }
+  .on-dark .input:focus {
+    @apply border-orange bg-loam-2;
+  }
+  .on-dark .input[aria-invalid='true'] {
+    @apply border-alert-soft;
+  }
+  .error-text {
+    @apply mt-1.5 flex items-start gap-1.5 text-[0.92rem] font-medium text-alert;
+  }
+  .on-dark .error-text {
+    @apply text-alert-soft;
+  }
+
+  /* Option tiles in the quote wizard: native inputs, styled labels. */
+  .tile {
+    --cut: 12px;
+    @apply relative flex h-full cursor-pointer gap-3 border border-rule bg-paper p-4 transition-colors duration-150;
+  }
+  .tile:hover {
+    @apply border-loam/50;
+  }
+  .tile:has(input:checked) {
+    @apply border-loam bg-white;
+    box-shadow: inset 0 0 0 1px theme('colors.loam');
+  }
+  .tile:has(input:checked)::after {
+    content: '';
+    @apply absolute right-0 top-0 h-5 w-5;
+    background: linear-gradient(225deg, theme('colors.orange') 50%, transparent 50%);
+  }
+  .tile:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* ── Long-form text (journal posts, service detail) ── */
+  .prose-tindal {
+    @apply max-w-prose text-[1.09rem] leading-[1.75];
+  }
+  .prose-tindal > * + * {
+    @apply mt-5;
+  }
+  .prose-tindal h2 {
+    @apply mt-12 font-display text-[1.75rem] leading-tight tracking-[-0.02em];
+  }
+  .prose-tindal h3 {
+    @apply mt-8 font-display text-[1.3rem] leading-snug;
+  }
+  .prose-tindal a {
+    @apply font-semibold text-fern underline decoration-2 underline-offset-4 hover:decoration-orange;
+  }
+  .prose-tindal ul > li {
+    @apply relative mt-2.5 pl-8;
+  }
+  .prose-tindal ul > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.55em] h-3 w-[16px];
+    background: linear-gradient(115deg, transparent 0 22%, theme('colors.orange') 22% 44%, transparent 44% 58%, theme('colors.orange') 58% 80%, transparent 80%);
+  }
+  .prose-tindal ol {
+    @apply list-decimal space-y-2.5 pl-6 marker:font-display marker:font-bold;
+  }
+  .prose-tindal strong {
+    @apply font-semibold;
+  }
+
+  /* ── Loader: three blade cuts mowing across ── */
   .loader {
-    @apply block h-8 w-8 animate-sway bg-lagoon;
-    border-radius: 0 100% 0 100%;
+    @apply block h-3 w-24;
+    background-image: repeating-linear-gradient(115deg, theme('colors.orange') 0 6px, transparent 6px 14px);
+    animation: mow 0.9s linear infinite;
   }
 }
 
 @layer utilities {
-  .text-shadow { text-shadow: 0 2px 20px rgb(30 33 64 / 0.35); }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
 }
 
-/* Scroll reveal. Only hides content when JS is running and motion is allowed. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  html.js .reveal.is-in { opacity: 1; transform: none; }
-  html.js .reveal[data-delay='1'] { transition-delay: 0.08s; }
-  html.js .reveal[data-delay='2'] { transition-delay: 0.16s; }
-  html.js .reveal[data-delay='3'] { transition-delay: 0.24s; }
+/* Scroll reveal. Hidden only when JS is running; always visible without it. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero photo: a slow push-in once loaded. */
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.settle {
+  animation: settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes mow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

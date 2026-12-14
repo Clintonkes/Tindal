@@ -1,104 +1,83 @@
 /**
- * Dolel LLC: single source of truth.
- * Business details, brand colours, fonts, navigation and form settings all
- * live here. tailwind.config.js and vite.config.js import this file too, so a
+ * Tindal Holdings LLC: single source of truth.
+ * Business details, brand colours, fonts, navigation and form settings live
+ * here. tailwind.config.js and vite.config.js import this file too, so a
  * change here flows through the whole site (plus sitemap and JSON-LD) on the
  * next build. Keep this file free of imports: Node loads it at build time.
-
  */
 
 export const site = {
-  name: 'Dolel LLC',
-  shortName: 'Dolel',
-  legalName: 'Dolel LLC',
+  name: 'Tindal Holdings LLC',
+  shortName: 'Tindal',
+  legalName: 'Tindal Holdings LLC',
   industry: 'Lawn care',
-  tagline: 'Lawn care for Jacksonville’s Westside',
-  promise: 'Sharp edges, clean beds and the same crew on your lawn every visit.',
+  tagline: 'Lawn care for Jamaica and southeast Queens',
+  promise: 'Tight edges, clean lines and a yard that looks cared for every week of the season.',
   description:
-    'Dolel LLC is a lawn care company on Harlow Blvd in Jacksonville, Florida: mowing and edging, shrub and hedge trimming, mulch and bed care, sod installation, yard and storm cleanup and irrigation checks for homes and small commercial properties across the Westside and nearby neighborhoods.',
+    'Tindal Holdings LLC is a lawn care company in Jamaica, Queens: mowing and edging, hedge and shrub care, spring and fall cleanups, aeration and overseeding, beds and mulch, and sod and lawn repair for front yards, backyards and small properties across southeast Queens.',
 
-  phone: '+1 (904) 520-1018',
-  phoneDisplay: '(904) 520-1018',
-  phoneHref: 'tel:+19045201018',
+  phone: '+1 (347) 777-3497',
+  phoneDisplay: '(347) 777-3497',
+  phoneHref: 'tel:+13477773497',
+  smsHref: 'sms:+13477773497',
 
-  email: 'dolelllc@proton.me',
+  email: 'htindalllc@gmail.com',
   get emailHref() {
     return `mailto:${this.email}`;
   },
 
   address: {
-    street: '4817 Harlow Blvd',
-    city: 'Jacksonville',
-    region: 'FL',
-    postal: '32210',
+    street: '12021 178th Pl',
+    city: 'Jamaica',
+    region: 'NY',
+    postal: '11434',
     country: 'US',
-    county: 'Duval County',
+    borough: 'Queens',
   },
-  // Approximate position of Harlow Blvd, Jacksonville 32210. JSON-LD only.
-  geo: { lat: 30.2697, lng: -81.7564 },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=4817+Harlow+Blvd+Jacksonville+FL+32210',
+  // Approximate position of 178th Pl, Jamaica 11434. Used for JSON-LD only.
+  geo: { lat: 40.6858, lng: -73.7688 },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=12021+178th+Pl+Jamaica+NY+11434',
   timeZone: 'America/New_York',
+  areaServed: ['Jamaica, Queens, NY', 'Southeast Queens, NY'],
 
   /** Office and phone hours. */
   hours: [
     { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '07:00', close: '18:00', value: '7:00 am – 6:00 pm' },
-    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '13:00', value: '8:00 am – 1:00 pm' },
+    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '14:00', value: '8:00 am – 2:00 pm' },
     { label: 'Sunday', short: 'Sun', days: ['Su'], open: null, close: null, value: 'Closed' },
   ],
 
-  /**
-   * Service area. Miles are approximate road miles from Harlow Blvd.
-   * ring 1 = weekly routes every weekday, ring 2 = set route days,
-   * ring 3 = projects and cleanups by arrangement.
-   */
-  serviceArea: [
-    { name: 'Cedar Hills', slug: 'cedar-hills', miles: 1, ring: 1, note: 'Our own streets. Crews pass through every working day.' },
-    { name: 'Lakeshore', slug: 'lakeshore', miles: 3, ring: 1, note: 'Weekly mowing, edging and hedge work on mature lots.' },
-    { name: 'Venetia', slug: 'venetia', miles: 4, ring: 1, note: 'Riverfront yards, big oaks and shaded St. Augustine.' },
-    { name: 'Ortega', slug: 'ortega', miles: 4, ring: 1, note: 'Full-grounds care for larger historic properties.' },
-    { name: 'Murray Hill', slug: 'murray-hill', miles: 5, ring: 2, note: 'Compact lots, tight gates and careful bed work.' },
-    { name: 'Avondale', slug: 'avondale', miles: 6, ring: 2, note: 'Hedges, boxwood borders and weekly maintenance.' },
-    { name: 'Argyle Forest', slug: 'argyle-forest', miles: 7, ring: 2, note: 'HOA-standard mowing and seasonal mulch.' },
-    { name: 'Riverside', slug: 'riverside', miles: 7, ring: 2, note: 'Small yards, alley access and shrub shaping.' },
-    { name: 'Orange Park', slug: 'orange-park', miles: 9, ring: 3, note: 'Sod installs, cleanups and set-day routes by arrangement.' },
-    { name: 'San Marco', slug: 'san-marco', miles: 9, ring: 3, note: 'Bed renovations, sod and one-time cleanups.' },
-    { name: 'Oakleaf Plantation', slug: 'oakleaf-plantation', miles: 12, ring: 3, note: 'Sod, mulch refreshes and storm cleanup projects.' },
-    { name: 'Mandarin', slug: 'mandarin', miles: 13, ring: 3, note: 'Projects and cleanups booked in advance.' },
-  ],
-
   announcement: {
-    id: 'routes-open-v1',
-    text: 'Now booking weekly and every-other-week mowing routes across the Westside.',
-    linkLabel: 'Get a quote',
+    id: 'tindal-season-v1',
+    text: 'Weekly and every-other-week mowing routes are filling for the season.',
+    linkLabel: 'Reserve a spot',
     href: '/quote',
   },
 
-  /** Brand palette. Tailwind utilities use these names (bg-canvas, text-lagoon…). */
+  /** Brand palette. Tailwind utilities use these names (bg-fog, text-fern…). */
   colors: {
-    canvas: '#F6F2EA', // coquina cream: page background
-    ink: '#1E2140', // indigo dusk: text and dark sections
-    lagoon: '#0A6A62', // deep lagoon teal: buttons, links, highlights
-    sand: '#ECE4D4', // sandbar: secondary surfaces
-    marigold: '#F4B63F', // the bold accent: badges, highlights on ink, the leaf motif
+    loam: '#1C1B17', // ink: text and dark sections
+    fog: '#ECEEE5', // canvas: page background
+    fern: '#23483A', // deep primary: links, secondary buttons, feature panels
+    straw: '#D8C9A0', // warm secondary surface
+    orange: '#F25A1E', // the bold accent (mower orange): primary buttons, motif. Never text on light.
   },
 
   fonts: {
-    display: 'Montserrat',
-    body: 'Montserrat',
-    googleHref: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,500&display=swap',
+    display: 'Bricolage Grotesque',
+    body: 'Instrument Sans',
+    googleHref:
+      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap',
   },
 
-  /** Main links in the top navigation bar on desktop. */
+  /** Primary navigation (desktop pill and mobile overlay). */
   nav: [
     { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/pricing' },
-    { label: 'Our work', href: '/gallery' },
+    { label: 'Gallery', href: '/gallery' },
     { label: 'About', href: '/about' },
-  ],
-  /** Secondary links, under "More" on desktop and listed in the mobile menu. */
-  navMore: [
     { label: 'FAQ', href: '/faq' },
-    { label: 'Lawn notes', href: '/blog' },
+    { label: 'Journal', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
 
@@ -114,9 +93,9 @@ export const site = {
     {
       heading: 'Company',
       links: [
-        { label: 'About Dolel', href: '/about' },
-        { label: 'Our work', href: '/gallery' },
-        { label: 'Lawn notes', href: '/blog' },
+        { label: 'About Tindal', href: '/about' },
+        { label: 'Gallery', href: '/gallery' },
+        { label: 'Journal', href: '/blog' },
       ],
     },
     {
@@ -129,45 +108,38 @@ export const site = {
   ],
 
   formSettings: {
-    /**
-     * Optional backend base URL. VITE_API_URL at build time takes precedence.
-     * When neither is set, submitForm() is a placeholder that waits briefly
-     * and resolves, so visitors always see the success screen.
-     */
-    apiUrl: '',
-    endpoints: { quote: '/api/bookings', contact: '/api/contacts' },
-    timeoutMs: 60000,
-    slowNoticeMs: 6000,
+    /** How long the placeholder submit function "sends" for, in ms. */
+    simulatedDelayMs: 1200,
     minMessageLength: 15,
-    referencePrefix: 'DLL',
-    replyPromise: 'A real person at Dolel reads every message and replies within one business day.',
-    quoteReplyPromise: 'We call or text within one business day to set up a free walk-through.',
+    referencePrefix: 'TDL',
+    replyPromise: 'Messages are answered within one business day.',
+    quoteReplyPromise: 'Expect a call or text within one business day to set up a free walk-through of the yard.',
   },
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
     // one build works at https://clintonkes.github.io/Tindal/ and at the root
-    // of the custom domain.
+    // of a custom domain.
     repoBase: 'Tindal',
     githubUrl: 'https://clintonkes.github.io/Tindal',
-    // Canonical URLs, Open Graph, sitemap and CNAME use this; the
-    // CUSTOM_DOMAIN repo variable overrides it at build.
-    domain: 'https://dolelllc.com',
+    // Canonical origin for meta tags and sitemap once a custom domain exists,
+    // e.g. 'https://tindalholdings.com'. Empty: the github.io URL is used.
+    domain: '',
   },
 };
 
 /** Service slugs, shared with src/data/services.js and the sitemap. */
 export const serviceSlugs = [
   'mowing-edging',
-  'shrub-hedge-trimming',
-  'mulch-bed-care',
-  'sod-installation',
-  'yard-storm-cleanup',
-  'irrigation-checks',
+  'hedges-shrubs',
+  'seasonal-cleanups',
+  'aeration-overseeding',
+  'beds-mulch',
+  'sod-lawn-repair',
 ];
 
-/** Blog post slugs, shared with src/data/content.js and the sitemap. */
-export const postSlugs = ['mowing-height-jacksonville-grass-types', 'watering-days-jacksonville-lawns'];
+/** Journal post slugs, shared with src/data/posts.js and the sitemap. */
+export const postSlugs = ['mowing-height-one-third-rule', 'september-aeration-overseeding'];
 
 /** Every public route, used by the sitemap generator in vite.config.js. */
 export const routes = [

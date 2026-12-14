@@ -1,122 +1,111 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Search } from 'lucide-react';
+import { Mail, MessageSquareText, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Disclosure, PageHeader, Reveal } from '@/components/ui';
+import { AccordionItem } from '@/components/Accordion';
+import { Crumbs, CutMark, Eyebrow, Reveal } from '@/components/ui';
 import { site } from '@/config/site';
 import { faqGroups } from '@/data/content';
 
-/** Answers that are still owner placeholders are left out of structured data. */
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqGroups
-    .flatMap((g) => g.items)
-    .map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
-
 export default function Faq() {
-  const [q, setQ] = useState('');
-  const query = q.trim().toLowerCase();
-  const groups = useMemo(
-    () =>
-      faqGroups
-        .map((g) => ({ ...g, items: query ? g.items.filter((f) => `${f.q} ${f.a}`.toLowerCase().includes(query)) : g.items }))
-        .filter((g) => g.items.length),
-    [query],
-  );
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
-
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqGroups.flatMap((g) =>
+      g.items.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
+    ),
+  };
   return (
     <>
       <Seo
-        title="Lawn Care FAQ"
-        description="Answers about Dolel LLC lawn care in Jacksonville: scheduling and rain days, pricing and walk-throughs, mowing heights for St. Augustine and Zoysia, storm cleanup and insurance."
-        jsonLd={faqJsonLd}
-      />
-      <PageHeader
-        eyebrow="FAQ"
-        title={
-          <>
-            Straight answers, <span className="text-lagoon">no sales pitch.</span>
-          </>
-        }
-        lede="The questions we hear most, grouped by topic. If yours is not here, a person will answer it."
+        title="FAQ"
+        description="Answers about lawn care with Tindal Holdings in Jamaica, Queens: getting started, weekly mowing, mowing height, clippings, rain days, aeration, cleanups and sod."
+        jsonLd={jsonLd}
       />
 
-      <div className="frame grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
-          <div className="space-y-8 lg:sticky lg:top-28">
-            <form role="search" onSubmit={(e) => e.preventDefault()}>
-              <label htmlFor="faq-search" className="field-label">
-                Search the answers
-              </label>
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
-                <input
-                  id="faq-search"
-                  type="search"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder="rain, price, St. Augustine…"
-                  className="field !pl-12"
-                  autoComplete="off"
-                />
-              </div>
-              <p className="mt-3 text-sm text-muted" aria-live="polite">
-                {query ? `${total} answer${total === 1 ? '' : 's'} match “${q.trim()}”.` : `${total} answers in ${faqGroups.length} topics.`}
-              </p>
-            </form>
-            <nav aria-label="FAQ topics">
-              <ol className="border-t border-line">
-                {faqGroups.map((g, i) => (
-                  <li key={g.id}>
-                    <a href={`#${g.id}`} className="flex min-h-[48px] items-center gap-4 border-b border-line font-display text-lg font-semibold hover:text-lagoon">
-                      <span className="text-sm text-lagoon">{String(i + 1).padStart(2, '0')}</span>
-                      {g.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-            <div className="leaf p-6">
-              <p className="font-display text-lg font-semibold">Still wondering?</p>
-              <p className="mt-1 text-muted">Call during office hours or send a message.</p>
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                <a href={site.phoneHref} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-lagoon">
-                  <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
-                </a>
-                <Link to="/contact" className="inline-flex min-h-[44px] items-center link-u font-semibold">
-                  Contact form
-                </Link>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        <div className="space-y-16 lg:col-span-8">
-          {groups.length === 0 && (
-            <p className="border border-dashed border-line p-8 text-lg text-muted">
-              Nothing matches “{q.trim()}”. Try another word, or <Link to="/contact" className="link-u text-ink">ask us directly</Link>.
-            </p>
-          )}
-          {groups.map((g) => (
-            <Reveal as="section" key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-32">
-              <h2 id={`${g.id}-title`} className="flex items-baseline gap-4 text-[2rem] sm:text-[2.6rem]">
-                <span aria-hidden="true" className="h-4 w-8 fronds-accent" />
-                {g.title}
-              </h2>
-              <div className="mt-6 border-t border-line">
-                {g.items.map((f) => (
-                  <Disclosure key={f.q} q={f.q} defaultOpen={Boolean(query)}>
-                    <p>{f.a}</p>
-                  </Disclosure>
-                ))}
-              </div>
-            </Reveal>
-          ))}
+      <section aria-labelledby="faq-title" className="on-dark relative overflow-hidden pb-16 pt-[132px] md:pb-20 md:pt-[168px]">
+        <CutMark className="absolute -right-8 bottom-0 h-56 w-80 opacity-20" />
+        <div className="frame relative">
+          <Crumbs dark items={[{ label: 'Home', to: '/' }, { label: 'FAQ' }]} />
+          <h1 id="faq-title" className="mt-8 max-w-4xl text-poster">
+            Questions, answered <span className="text-orange">straight.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-[1.12rem] text-haze">
+            The things people ask on the phone and on walk-throughs, grouped so you can find yours quickly.
+          </p>
         </div>
-      </div>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="frame grid gap-12 lg:grid-cols-[17rem_1fr]">
+          {/* Sticky group index. */}
+          <aside className="lg:sticky lg:top-32 lg:self-start" aria-label="FAQ topics">
+            <Eyebrow className="text-muted">Topics</Eyebrow>
+            <ul className="mt-4 border-t-2 border-loam">
+              {faqGroups.map((g, i) => (
+                <li key={g.id} className="border-b border-rule">
+                  <a href={`#${g.id}`} className="flex min-h-[48px] items-center justify-between gap-3 py-2 font-display text-[1.08rem] font-semibold hover:text-fern">
+                    {g.title}
+                    <span className="num text-[0.85rem] text-muted">{String(i + 1).padStart(2, '0')}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="chamfer mt-8 hidden p-5 lg:block" style={{ '--c': '#D8C9A0', '--cut': '14px' }}>
+              <p className="font-display font-bold">Still wondering?</p>
+              <a href={site.phoneHref} className="mt-2 flex items-center gap-2 font-semibold underline decoration-2 underline-offset-4 hover:text-fern">
+                <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
+              </a>
+            </div>
+          </aside>
+
+          <div className="space-y-16">
+            {faqGroups.map((g, i) => (
+              <Reveal as="section" key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-32">
+                <div className="flex items-baseline gap-4">
+                  <span className="num text-[1rem] text-ember">{String(i + 1).padStart(2, '0')}</span>
+                  <h2 id={`${g.id}-title`} className="text-title">
+                    {g.title}
+                  </h2>
+                </div>
+                <div className="mt-6 border-t-2 border-loam">
+                  {g.items.map((it, j) => (
+                    <AccordionItem key={it.q} q={it.q} a={it.a} defaultOpen={i === 0 && j === 0} />
+                  ))}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ask us directly: three ways. */}
+      <section aria-labelledby="ask-title" className="border-t border-rule bg-paper py-16 md:py-20">
+        <div className="frame">
+          <h2 id="ask-title" className="text-title">
+            Did not find it?
+          </h2>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              { I: Phone, label: 'Call', value: site.phoneDisplay, href: site.phoneHref },
+              { I: MessageSquareText, label: 'Text', value: site.phoneDisplay, href: site.smsHref },
+              { I: Mail, label: 'Email', value: site.email, href: site.emailHref },
+            ].map(({ I, label, value, href }) => (
+              <li key={label}>
+                <a href={href} className="chamfer group flex h-full items-center gap-4 p-6 transition-colors" style={{ '--c': '#ECEEE5', '--cut': '16px' }}>
+                  <I className="h-6 w-6 shrink-0 text-ember" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block text-[0.85rem] uppercase tracking-label text-muted">{label}</span>
+                    <span className="block break-all font-display text-[1.15rem] font-bold group-hover:text-fern">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-muted">
+            Or send a question through the <Link to="/contact" className="font-semibold text-fern underline underline-offset-4">contact form</Link>.
+          </p>
+        </div>
+      </section>
     </>
   );
 }

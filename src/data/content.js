@@ -1,120 +1,179 @@
 import { pexels } from '@/lib/img';
 
 /**
- * Photography. Every ID below was checked to load and to show what its alt
- * text describes. These are representative stock photos from Pexels: swap
- * them for Dolel's own job photos as they come in.
+ * Every photo on the site. Each Pexels ID was checked to resolve and to show
+ * what its alt text describes.
  */
 export const photos = {
-  heroHouse: { src: pexels(12558961), alt: 'Single-storey Florida home behind clipped hedges and a mown lawn, framed by tall palms' },
-  aerialStripes: { src: pexels(37408992), alt: 'Aerial view of a mower cutting a wide green field into neat stripes' },
-  riderMower: { src: pexels(13630739), alt: 'Groundskeeper on a red riding mower cutting a bright green lawn under trees' },
-  slopeMower: { src: pexels(20727438), alt: 'Worker in a sun hat pushing a mower across a sloped, freshly striped lawn' },
-  trimmerClose: { src: pexels(11400235), alt: 'Close view of a string trimmer head cutting grass along a road edge' },
-  trimmerSpray: { src: pexels(11364122), alt: 'String trimmer throwing grass clippings as it edges a lawn beside the pavement' },
-  leafTrimmer: { src: pexels(9029162), alt: 'Groundskeeper in orange work gear trimming a wide lawn beside tall trees' },
-  hedgeTrimmer: { src: pexels(24595771), alt: 'Man shaping a tall green hedge with a pole hedge trimmer' },
-  hedgeTall: { src: pexels(24595772), alt: 'Man trimming the top of a tall hedge wall on a narrow lawn' },
-  hedgeShears: { src: pexels(38936334), alt: 'Hands using hedge shears to square off the top of a clipped hedge, dark background' },
-  shrubShears: { src: pexels(5231138), alt: 'Gardener cutting a low green shrub with long-handled shears' },
-  bambooShears: { src: pexels(5231048), alt: 'Gardener reaching up with loppers to cut back tall green stems' },
-  mulchHands: { src: pexels(11573798), alt: 'Hands spreading dark mulch around a new planting on a green lawn' },
-  mulchTexture: { src: pexels(9890699), alt: 'Close view of fresh pine bark mulch in warm light' },
-  gardenerFlowers: { src: pexels(40582861), alt: 'Gardener in a hat tending a bed of pink flowering shrubs beside a tiled roof' },
-  sodRoll: { src: pexels(5231236), alt: 'Landscaper kneeling to unroll a strip of fresh sod onto prepared soil' },
-  stripedBackyard: { src: pexels(29052548), alt: 'Backyard lawn mown in light and dark stripes behind a white two-storey house' },
-  sprinklerLow: { src: pexels(25283561), alt: 'Pop-up sprinkler head spraying a fan of water across low green grass' },
-  sprinklerPost: { src: pexels(31335543), alt: 'Garden sprinkler throwing a spray of water over a trimmed lawn and hedge' },
-  keyWestHouse: { src: pexels(18326885), alt: 'Two-storey white house with green shutters behind palms and tropical shrubs' },
-  porchPalms: { src: pexels(18326877), alt: 'White wooden porch and front door framed by palm trunks and fronds' },
-  modernPalms: { src: pexels(35361402), alt: 'Modern home with a wide lawn and a row of tall palms along the boundary' },
-  whiteHouseBeds: { src: pexels(8031890), alt: 'White ranch house with mulched beds and a broad lawn under mature trees' },
-  grayHouse: { src: pexels(5502214), alt: 'Grey two-storey house with a new lawn and concrete walk' },
-  gardenEstate: { src: pexels(7174107), alt: 'Large house above layered garden beds, clipped shrubs and a green lawn' },
-  stuccoHouse: { src: pexels(816198), alt: 'Cream stucco house above a stone wall and a smooth front lawn, palm at the edge' },
-  walkPath: { src: pexels(37885541), alt: 'Stepping-stone path winding between planted beds under a large shade tree' },
-  tropicalPath: { src: pexels(33686579), alt: 'Brick path curving between dense tropical plants and palms' },
-  dewGrass: { src: pexels(2331196), alt: 'Close-up of broad grass blades covered in morning dew' },
-  grassBlades: { src: pexels(16645548), alt: 'Dark, close view of a few long grass blades' },
-  grassLow: { src: pexels(212324), alt: 'Ground-level view across a lawn of dewy grass with a soft background' },
+  heroBlock: { src: pexels(5071177), alt: 'A row of two-story houses with neatly mown front lawns, young trees and a clean sidewalk edge' },
+  twoFamily: { src: pexels(6303131), alt: 'Attached two-family home with a small, freshly cut front lawn beside the front steps' },
+  mowerYard: { src: pexels(3999647), alt: 'Red push mower in a narrow fenced backyard, a fresh cut stripe running behind it' },
+  mowerWheels: { src: pexels(4162016), alt: 'Low view of a red push mower’s wheels on short, even grass' },
+  mowerStripes: { src: pexels(8174996), alt: 'Man pushing a reel mower across a lawn, leaving light and dark stripes' },
+  trimmerEdge: { src: pexels(11400229), alt: 'String trimmer cutting grass along a paved edge, clippings flying' },
+  trimmerEdge2: { src: pexels(11400230), alt: 'Close view of a string trimmer squaring off the grass line beside pavement' },
+  trimmerWorker: { src: pexels(33123333), alt: 'Groundskeeper with a string trimmer working along a fence line' },
+  hedgeRound: { src: pexels(24595769), alt: 'Man shaping a rounded evergreen shrub with an electric hedge trimmer' },
+  hedgeShears: { src: pexels(38936347), alt: 'Hands with orange-handled shears levelling the top of a hedge' },
+  hedgeTall: { src: pexels(7813043), alt: 'Man trimming the top of a tall hedge with a power trimmer held overhead' },
+  leafPile: { src: pexels(35224519), alt: 'Pile of raked autumn leaves gathered on a green lawn' },
+  leafBlow: { src: pexels(20805905), alt: 'Worker blowing fallen leaves out of planting beds into a pile' },
+  raking: { src: pexels(7854124), alt: 'Two people raking fallen leaves off a tree-shaded lawn' },
+  soilHands: { src: pexels(15182672), alt: 'Cupped hands holding a scoop of dark, crumbly soil' },
+  mulchHand: { src: pexels(7782161), alt: 'Hand pressing into a fresh layer of shredded bark mulch' },
+  tulipsMulch: { src: pexels(40528492), alt: 'Red and pink tulips rising from a freshly mulched bed' },
+  bedsHouse: { src: pexels(8031873), alt: 'White brick house with fresh black mulch beds, potted shrubs at the door and a crisply edged lawn' },
+  ranchLawn: { src: pexels(8031882), alt: 'Single-story house set behind a wide, even front lawn' },
+  sodRoll: { src: pexels(5231232), alt: 'Worker kneeling to unroll a strip of new sod onto prepared soil' },
+  sodHands: { src: pexels(5231237), alt: 'Hands pushing a roll of fresh sod tight against the last strip' },
+  backyardPatio: { src: pexels(7546775), alt: 'Backyard with a covered patio and a level, freshly mown lawn' },
+  backyardPavers: { src: pexels(17240696), alt: 'Fenced backyard lawn wrapped around a new paver patio' },
+  brickYard: { src: pexels(35289470), alt: 'Narrow backyard with brick walls, a paved terrace and a deep green lawn' },
+  dew: { src: pexels(12074287), alt: 'Close view of dew on dense green grass in morning light' },
+  blade: { src: pexels(36403186), alt: 'Tall blades of grass beaded with dew' },
+  flowers: { src: pexels(29468896), alt: 'Pink and white impatiens filling a summer flower bed' },
+  tools: { src: pexels(7655612), alt: 'Hand trowel, rake and work glove laid out on burlap' },
 };
 
-/** Gallery entries. category must be one of galleryCategories (except 'All'). */
-export const galleryCategories = ['All', 'Mowing', 'Hedges', 'Beds', 'Sod & water', 'Properties'];
+export const galleryCategories = ['All', 'Mowing', 'Edges & hedges', 'Beds', 'Cleanups', 'Lawn repair', 'Finished yards'];
 
 export const gallery = [
-  { ...photos.stripedBackyard, category: 'Mowing', caption: 'Stripes on a backyard lawn', tall: true },
-  { ...photos.hedgeTrimmer, category: 'Hedges', caption: 'Pole trimmer on a privacy hedge' },
-  { ...photos.mulchHands, category: 'Beds', caption: 'Fresh mulch around a new planting' },
-  { ...photos.heroHouse, category: 'Properties', caption: 'Palms, hedges and lawn in balance' },
-  { ...photos.slopeMower, category: 'Mowing', caption: 'Mowing a sloped lawn', tall: true },
-  { ...photos.sodRoll, category: 'Sod & water', caption: 'Laying new sod tight' },
-  { ...photos.hedgeShears, category: 'Hedges', caption: 'Squaring a hedge top by hand' },
-  { ...photos.whiteHouseBeds, category: 'Properties', caption: 'Clean beds along a ranch home' },
-  { ...photos.sprinklerLow, category: 'Sod & water', caption: 'Spray head aimed onto the turf, not the walk' },
-  { ...photos.trimmerSpray, category: 'Mowing', caption: 'Edging along the pavement' },
-  { ...photos.gardenerFlowers, category: 'Beds', caption: 'Tending a flowering shrub bed', tall: true },
-  { ...photos.keyWestHouse, category: 'Properties', caption: 'Tropical planting around a two-storey home' },
-  { ...photos.shrubShears, category: 'Hedges', caption: 'Shaping a low shrub border' },
-  { ...photos.mulchTexture, category: 'Beds', caption: 'Pine bark mulch, two to three inches deep' },
-  { ...photos.sprinklerPost, category: 'Sod & water', caption: 'Checking coverage zone by zone' },
-  { ...photos.riderMower, category: 'Mowing', caption: 'Wide-area mowing on a larger lot' },
-  { ...photos.gardenEstate, category: 'Properties', caption: 'Layered beds and a clipped lawn' },
-  { ...photos.tropicalPath, category: 'Beds', caption: 'Planting along a brick path' },
+  { ...photos.heroBlock, category: 'Finished yards', title: 'A block of front lawns', caption: 'Even height house to house, edges cut back off the sidewalk.', shape: 'wide' },
+  { ...photos.mowerYard, category: 'Mowing', title: 'Backyard behind the fence', caption: 'Narrow yards get a push mower that fits through the gate.', shape: 'tall' },
+  { ...photos.trimmerEdge, category: 'Edges & hedges', title: 'The sidewalk line', caption: 'Grass trimmed back square to the pavement.' },
+  { ...photos.bedsHouse, category: 'Beds', title: 'Fresh beds out front', caption: 'Dark mulch, defined bed edges and a clean lawn line.', shape: 'wide' },
+  { ...photos.hedgeRound, category: 'Edges & hedges', title: 'Shaped, not sheared flat', caption: 'Rounded evergreens kept to their natural form.' },
+  { ...photos.leafPile, category: 'Cleanups', title: 'Fall cleanup', caption: 'Leaves off the lawn before they mat down and smother the grass.' },
+  { ...photos.sodRoll, category: 'Lawn repair', title: 'New sod going down', caption: 'Strips staggered like brickwork on graded, loosened soil.', shape: 'tall' },
+  { ...photos.mowerStripes, category: 'Mowing', title: 'Stripes, on request', caption: 'Alternating passes leave the light-and-dark finish.', shape: 'tall' },
+  { ...photos.backyardPavers, category: 'Finished yards', title: 'Lawn around the patio', caption: 'Grass trimmed tight to every paver.' },
+  { ...photos.tulipsMulch, category: 'Beds', title: 'Spring bed refresh', caption: 'Mulch laid around the bulbs, not over them.' },
+  { ...photos.hedgeShears, category: 'Edges & hedges', title: 'Hand-finished tops', caption: 'Shears for the last pass on formal hedges.' },
+  { ...photos.leafBlow, category: 'Cleanups', title: 'Beds cleared out', caption: 'Leaves blown out of the beds and gathered for bagging.' },
+  { ...photos.twoFamily, category: 'Finished yards', title: 'Small yard, sharp finish', caption: 'A front lawn the size of a parking space still gets the full treatment.' },
+  { ...photos.sodHands, category: 'Lawn repair', title: 'Tight seams', caption: 'Each roll pushed snug so the seams knit and disappear.' },
+  { ...photos.brickYard, category: 'Finished yards', title: 'Walled garden lawn', caption: 'Mown, edged along the brick and blown clean.', shape: 'wide' },
+  { ...photos.mowerWheels, category: 'Mowing', title: 'Sharp blades, clean tips', caption: 'A clean cut heals fast; a torn one browns.' },
+  { ...photos.soilHands, category: 'Lawn repair', title: 'Starting with the soil', caption: 'Loose, crumbly soil is what new seed and sod need.' },
+  { ...photos.raking, category: 'Cleanups', title: 'Under the shade trees', caption: 'Raked by hand where blowers would scatter seed beds.' },
 ];
 
-/** How a new client gets started. */
-export const process = [
-  { step: '01', title: 'Tell us about the yard', body: 'Fill in the quote form or call. Grass type, lot size and gate width are enough to start.', time: '3 minutes' },
-  { step: '02', title: 'Free walk-through', body: 'We walk the property with you, measure, note problem spots and agree what “done” looks like.', time: '20 minutes on site' },
-  { step: '03', title: 'A written price', body: 'A flat per-visit or per-project price in writing, with what is included and what is not.', time: 'Within 1 business day' },
-  { step: '04', title: 'Your route day', body: 'You get a fixed day, a text the evening before, and the same crew lead on your lawn.', time: 'Every visit' },
+export const processSteps = [
+  {
+    n: '01',
+    title: 'Tell us about the yard',
+    text: 'Call, text or fill out the quote form. A few details on the property and what you want done is plenty to start.',
+  },
+  {
+    n: '02',
+    title: 'Free walk-through',
+    text: 'We look at the lawn, the edges, the beds and the access in person, and talk through what the yard needs right now and over the season.',
+  },
+  {
+    n: '03',
+    title: 'A clear, written quote',
+    text: 'You get one price per visit or per project, with exactly what is included spelled out line by line.',
+  },
+  {
+    n: '04',
+    title: 'Your day on the route',
+    text: 'Regular yards get a set day of the week. The crew mows, edges, trims and blows every hard surface clean before leaving.',
+  },
 ];
 
 export const values = [
-  { title: 'Same crew, same day', body: 'Routes are fixed. The people who learn where your sprinkler heads hide are the people who come back next week.' },
-  { title: 'Cut for the grass you have', body: 'St. Augustine, Zoysia, Bahia and Centipede each need their own height and care. We set the deck for your lawn, not the last one.' },
-  { title: 'Leave it cleaner', body: 'Clippings off the drive, gates latched, debris hauled. If we made the mess, it leaves with us.' },
-  { title: 'Straight answers', body: 'If a job needs an arborist, an irrigation contractor or nothing at all, we say so instead of selling it.' },
+  {
+    title: 'Edges make the yard',
+    text: 'Most of what people notice from the sidewalk is the line between grass and concrete. We cut it every visit, not every other.',
+  },
+  {
+    title: 'Mow high, cut clean',
+    text: 'Cool-season grass in Queens does best kept around three inches and cut with sharp blades. Short scalped lawns burn out by July.',
+  },
+  {
+    title: 'Same day, every week',
+    text: 'A route day you can count on, so you are not wondering when the yard will get done before the weekend.',
+  },
+  {
+    title: 'Leave it cleaner',
+    text: 'Clippings blown off the walk, the stoop, the driveway and the street side. Gates closed behind us.',
+  },
+  {
+    title: 'Straight answers',
+    text: 'If a yard needs seed, not more fertilizer, or shade means grass will struggle, we say so before you spend money on it.',
+  },
 ];
 
-/** FAQ, grouped. The first item of each group also appears on the home page teaser. */
+/** FAQ, grouped. Answers avoid anything that still needs confirming with the business. */
 export const faqGroups = [
   {
-    id: 'scheduling',
-    title: 'Scheduling & visits',
+    id: 'getting-started',
+    title: 'Getting started',
     items: [
-      { q: 'Do I need to be home when you come?', a: 'No. Most clients are at work. We need the gate unlocked or a code, pets inside, and anything you do not want mowed over picked up. We text the evening before each visit.' },
-      { q: 'What happens when it rains on my route day?', a: 'Light rain, we mow. Storms or standing water, we shift the whole route by a day and text you. Cutting a soaked lawn tears the grass and ruts the soil.' },
-      { q: 'How often should my lawn be cut in Jacksonville?', a: 'Weekly during the warm growing months, roughly March to November, and every other week through the cooler months when warm-season grasses slow down.' },
-      { q: 'Can I pause service while I travel?', a: 'Yes. Tell us a few days ahead and we will skip or keep going, whichever you prefer. Skipping more than two weeks in summer usually means an extra-long first cut afterwards.' },
+      {
+        q: 'What areas do you cover?',
+        a: 'We are based on 178th Place in Jamaica and work across Jamaica and the surrounding southeast Queens neighborhoods. If you are not sure whether your street is on a route, call or send a quote request and we will tell you straight away.',
+      },
+      {
+        q: 'Do I need to be home for the walk-through?',
+        a: 'Not necessarily. If the front and back yard are reachable through an unlocked gate, we can walk the property and call you afterward. If you would rather be there to point things out, we will set a time that suits you.',
+      },
+      {
+        q: 'How soon can you start?',
+        a: 'It depends on how full the route is on your side of the neighborhood. We give you a start date on the call after the walk-through, and one-time projects are usually booked within a couple of weeks.',
+      },
+      {
+        q: 'Is the quote free?',
+        a: 'Yes. The walk-through and the written quote cost nothing and you are under no obligation to book.',
+      },
     ],
   },
   {
-    id: 'pricing',
-    title: 'Pricing & billing',
+    id: 'regular-mowing',
+    title: 'Regular mowing',
     items: [
-      { q: 'How much does lawn care cost?', a: 'It depends on mowable area, grass type, obstacles, gate access and how often we visit. We give a flat per-visit price after a free walk-through, so the number does not change week to week.' },
-      { q: 'Is the walk-through really free?', a: 'Yes. A walk-through takes about twenty minutes and there is no charge or obligation.' },
+      {
+        q: 'Weekly or every other week: which do I need?',
+        a: 'From mid-spring to early summer, cool-season grass grows fast enough that weekly cuts keep it healthiest. Every other week works for slower lawns, shady yards and the hotter stretch of summer when growth slows. We will recommend one on the walk-through.',
+      },
+      {
+        q: 'What height do you mow at?',
+        a: 'Around three to three and a half inches for most Queens lawns, which are usually tall fescue, ryegrass and bluegrass mixes. Taller grass shades out weeds and holds moisture through July and August.',
+      },
+      {
+        q: 'Do you bag the clippings?',
+        a: 'By default we mulch clippings back into the lawn, which returns nutrients to the soil. If the grass has grown long, or you prefer the clippings removed, we bag them.',
+      },
+      {
+        q: 'What happens when it rains on my day?',
+        a: 'Mowing soaking-wet grass tears it and ruts the lawn, so in heavy rain we move you to the next dry day and let you know.',
+      },
+      {
+        q: 'Is edging included every time?',
+        a: 'Yes. Every regular visit includes mowing, string trimming along fences and walls, edging along walks and curbs, and blowing clippings off every hard surface.',
+      },
     ],
   },
   {
-    id: 'lawn',
-    title: 'Your lawn',
+    id: 'seasonal-projects',
+    title: 'Seasonal work and projects',
     items: [
-      { q: 'What grass do I have?', a: 'Most Jacksonville lawns are St. Augustine: wide, flat blades and runners on top of the soil. Zoysia is finer and denser, Bahia has tall Y-shaped seed heads, and Centipede is light green and low. We will identify it at the walk-through.' },
-      { q: 'Why is my St. Augustine turning yellow or brown in patches?', a: 'Common causes are chinch bugs in sunny, dry spots, fungus in wet weather, mower scalping and uneven sprinkler coverage. We point out what we see and tell you who treats it if it is outside our work.' },
-      { q: 'Do you fertilize or treat weeds and insects?', a: 'Fertilizer and pesticide applications in Florida fall under state applicator licensing. Ask at your walk-through and we will tell you what we handle, or refer you to a licensed provider.' },
-      { q: 'Should clippings be bagged?', a: 'Usually not. Short clippings return nutrients to the soil. We bag on request, or after a long, wet cut that would leave clumps.' },
-    ],
-  },
-  {
-    id: 'policies',
-    title: 'Policies & safety',
-    items: [
-      { q: 'What if I am not happy with a cut?', a: 'Tell us within a day or two and we come back to fix the area.' },
-      { q: 'What do you do after a hurricane or tropical storm?', a: 'Once roads are safe we work through current clients first, clearing debris and checking for damage, then take new cleanup calls in order.' },
-      { q: 'Do you work for HOAs and businesses?', a: 'Yes, for small commercial properties, HOA common areas and rentals. Larger contracts are quoted after a site visit.' },
+      {
+        q: 'When should I aerate and overseed?',
+        a: 'Late August through September is the best window in New York. The soil is still warm for germination, the air is cooling, and new grass has two months to root before frost. Spring is the second choice.',
+      },
+      {
+        q: 'What do you do in a fall cleanup?',
+        a: 'Leaves come off the lawn, out of the beds and away from the fence lines, perennials are cut back where appropriate, and the last mow of the year is done a little shorter. The leaves are bagged for collection.',
+      },
+      {
+        q: 'Should I patch bare spots with seed or sod?',
+        a: 'Seed is cheaper and builds a tougher lawn, but needs the right season and steady watering. Sod gives you grass straight away and is the better fix for high-traffic spots, slopes or a yard you need usable fast.',
+      },
+      {
+        q: 'Can you take care of hedges that have grown out of shape?',
+        a: 'Usually, yes. Overgrown hedges are cut back in stages so they green back in rather than going bare and woody. We will tell you on the walk-through how many visits it should take.',
+      },
     ],
   },
 ];

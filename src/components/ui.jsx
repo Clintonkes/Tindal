@@ -1,147 +1,139 @@
-import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Minus, Phone, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { useReveal } from '@/lib/hooks';
 
-/** Fades and lifts its children in when scrolled into view. */
-export function Reveal({ as: Tag = 'div', delay, className = '', children, ...rest }) {
+/** Fades and lifts its children in once scrolled into view. */
+export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
   const ref = useReveal();
   return (
-    <Tag ref={ref} data-delay={delay} className={`reveal ${className}`} {...rest}>
+    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { '--d': `${delay}ms` } : undefined} {...rest}>
       {children}
     </Tag>
   );
 }
 
-export function Eyebrow({ children, className = '', as: Tag = 'p' }) {
-  return <Tag className={`tag ${className}`}>{children}</Tag>;
+export function Eyebrow({ children, className = '' }) {
+  return <p className={`eyebrow ${className}`}>{children}</p>;
 }
 
-/** Decorative leaf, the signature motif. */
-export function LeafGlyph({ className = 'h-6 w-6', color = 'bg-marigold' }) {
-  return <span aria-hidden="true" className={`inline-block rounded-[0_100%_0_100%] ${color} ${className}`} />;
-}
-
-export function ArrowLink({ to, children, className = '' }) {
+/** The two-stroke cut mark, used large as decoration. */
+export function CutMark({ className = 'h-8 w-12', color = '#F25A1E' }) {
   return (
-    <Link to={to} className={`btn-ghost ${className}`}>
-      {children}
-      <ArrowRight className="arrow" aria-hidden="true" />
+    <svg viewBox="0 0 60 40" className={className} aria-hidden="true" focusable="false">
+      <path d="M0 40L22 0H34L12 40Z" fill={color} />
+      <path d="M26 40L48 0H60L38 40Z" fill={color} />
+    </svg>
+  );
+}
+
+/** A section heading with an eyebrow, a large title and optional intro. */
+export function SectionHead({ eyebrow, title, intro, id, align = 'left', className = '', titleClass = 'text-title', dark = false }) {
+  return (
+    <div className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
+      {eyebrow && <Eyebrow className={dark ? 'text-haze' : 'text-muted'}>{eyebrow}</Eyebrow>}
+      <h2 id={id} className={`mt-4 ${titleClass}`}>
+        {title}
+      </h2>
+      {intro && <p className={`mt-5 max-w-2xl text-[1.12rem] ${dark ? 'text-haze' : 'text-muted'} ${align === 'center' ? 'mx-auto' : ''}`}>{intro}</p>}
+    </div>
+  );
+}
+
+/** Primary call to action pair used across pages. */
+export function QuoteButtons({ dark = false, className = '' }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
+      <Link to="/quote" className="btn-primary">
+        Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
+      </Link>
+      <a href={site.phoneHref} className={`btn-line ${dark ? 'text-fog hover:text-orange' : 'text-loam hover:text-fern'}`}>
+        <Phone aria-hidden="true" /> {site.phoneDisplay}
+      </a>
+    </div>
+  );
+}
+
+/** Text link with an arrow. */
+export function ArrowLink({ to, children, className = '', external = false }) {
+  const cls = `group inline-flex items-center gap-1.5 font-display font-semibold underline decoration-2 underline-offset-[6px] transition-colors ${className}`;
+  if (external) {
+    return (
+      <a href={to} className={cls} target="_blank" rel="noreferrer">
+        {children} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    );
+  }
+  return (
+    <Link to={to} className={cls}>
+      {children} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
     </Link>
   );
 }
 
-/**
- * Interior page header: a bento pair. A large title tile on paper, and an
- * aside tile (custom, or a default walk-through card on a leaf pattern).
- */
-export function PageHeader({ eyebrow, title, lede, aside, children }) {
+/** Breadcrumb trail for inner pages. */
+export function Crumbs({ items, dark = false }) {
   return (
-    <header className="frame pb-4 pt-8 sm:pt-12">
-      <div className="grid gap-4 lg:grid-cols-12">
-        <div className="leaf leaf-xl animate-rise p-7 sm:p-12 lg:col-span-8">
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="mt-5 text-mega">{title}</h1>
-          {lede && <p className="mt-6 max-w-2xl text-lg text-muted">{lede}</p>}
-          {children}
-        </div>
-        <div className="fronds leaf-xl flex animate-rise items-end rounded-[3.25rem_0.3rem_3.25rem_0.3rem] p-4 sm:p-6 lg:col-span-4">
-          {aside || (
-            <div className="on-dark leaf leaf-lg w-full p-6" style={{ '--c': '#1E2140' }}>
-              <p className="font-display text-lg font-bold">Free walk-through.</p>
-              <p className="mt-1 text-[0.95rem] text-mist">A flat price in writing within one business day.</p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link to="/quote" className="btn-marigold !min-h-[44px] !px-4 !text-[0.9rem]">
-                  Get a quote
-                </Link>
-                <a href={site.phoneHref} className="inline-flex items-center gap-2 text-[0.9rem] font-bold hover:text-marigold">
-                  <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </header>
-  );
-}
-
-/** Closing call to action on marigold. Copy is passed in so each page says something different. */
-export function CtaPanel({ title, body, primary = { to: '/quote', label: 'Get a free quote' }, secondary = true }) {
-  return (
-    <section className="frame py-16 sm:py-24">
-      <Reveal className="focus-on-accent leaf leaf-xl relative overflow-hidden px-7 py-12 text-ink sm:px-12 sm:py-16 lg:px-16" style={{ '--c': '#F4B63F' }}>
-        <span aria-hidden="true" className="absolute -bottom-16 -right-10 h-64 w-64 rounded-[0_100%_0_100%] bg-ink/[0.07] max-sm:hidden" />
-        <span aria-hidden="true" className="absolute -top-10 right-40 h-28 w-28 rounded-[0_100%_0_100%] bg-paper/40 max-md:hidden" />
-        <div className="relative max-w-2xl">
-          <h2 className="text-huge">{title}</h2>
-          {body && <p className="mt-5 max-w-xl text-lg">{body}</p>}
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link to={primary.to} className="btn-ink">
-              {primary.label} <ArrowRight className="arrow" aria-hidden="true" />
-            </Link>
-            {secondary && (
-              <a href={site.phoneHref} className="inline-flex min-h-[44px] items-center gap-2 font-bold underline decoration-2 underline-offset-4">
-                <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
-              </a>
+    <nav aria-label="Breadcrumb">
+      <ol className={`flex flex-wrap items-center gap-x-2 text-[0.9rem] ${dark ? 'text-haze' : 'text-muted'}`}>
+        {items.map((it, i) => (
+          <li key={it.label} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {it.to ? (
+              <Link to={it.to} className={`underline-offset-4 hover:underline ${dark ? 'hover:text-fog' : 'hover:text-loam'}`}>
+                {it.label}
+              </Link>
+            ) : (
+              <span aria-current="page" className={dark ? 'text-fog' : 'text-loam'}>
+                {it.label}
+              </span>
             )}
-          </div>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** Closing call-to-action band. Variant picks one of two compositions so pages don't repeat. */
+export function CtaBand({ title = 'Let’s get your yard on the route.', text, variant = 'orange' }) {
+  if (variant === 'fern') {
+    return (
+      <section aria-labelledby="cta-title" className="on-dark stripes py-20 md:py-24">
+        <div className="frame grid items-end gap-10 md:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <h2 id="cta-title" className="text-headline">
+              {title}
+            </h2>
+            {text && <p className="mt-5 max-w-xl text-[1.1rem] text-haze">{text}</p>}
+          </Reveal>
+          <Reveal delay={120} className="md:justify-self-end">
+            <QuoteButtons dark />
+          </Reveal>
         </div>
-      </Reveal>
-    </section>
-  );
-}
-
-/** Accessible accordion item (button + region), drawn as a leaf card. */
-export function Disclosure({ q, children, defaultOpen = false, light = false }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const id = useId();
+      </section>
+    );
+  }
   return (
-    <div className={`mb-2 rounded-[1.1rem_0.25rem_1.1rem_0.25rem] ${light ? 'bg-ink-2' : 'bg-paper'}`}>
-      <h3 className="font-sans text-base">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={`${id}-panel`}
-          id={`${id}-btn`}
-          onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-start justify-between gap-6 px-5 py-4 text-left text-[1.02rem] font-bold leading-snug sm:px-6 sm:text-[1.08rem]"
-        >
-          <span>{q}</span>
-          <span
-            aria-hidden="true"
-            className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors ${open ? 'bg-marigold text-ink' : light ? 'bg-ink text-canvas' : 'bg-sand text-lagoon'}`}
-          >
-            {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          </span>
-        </button>
-      </h3>
-      <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`} hidden={!open} className={`px-5 pb-5 pr-14 sm:px-6 ${light ? 'text-mist' : 'text-muted'}`}>
-        {children}
+    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-orange py-20 text-loam md:py-24">
+      <CutMark className="pointer-events-none absolute -right-10 -top-6 h-72 w-[26rem] opacity-[0.14]" color="#1C1B17" />
+      <div className="frame relative">
+        <Reveal className="max-w-4xl">
+          <h2 id="cta-title" className="text-headline">
+            {title}
+          </h2>
+          {text && <p className="mt-5 max-w-2xl text-[1.12rem]">{text}</p>}
+        </Reveal>
+        <Reveal delay={120} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link to="/quote" className="btn-dark">
+            Start my quote <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
+          <a href={site.phoneHref} className="btn-line text-loam hover:border-fog">
+            <Phone aria-hidden="true" /> Call {site.phoneDisplay}
+          </a>
+        </Reveal>
       </div>
-    </div>
-  );
-}
-
-/** Labelled form field with error and hint wiring. */
-export function Field({ id, label, error, hint, optional, children, className = '' }) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="field-label">
-        {label} {optional && <span className="font-normal opacity-75">(optional)</span>}
-      </label>
-      {children}
-      {hint && !error && (
-        <p id={`${id}-hint`} className="mt-2 text-sm opacity-80">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p id={`${id}-error`} className="field-error" role="alert">
-          {error}
-        </p>
-      )}
-    </div>
+    </section>
   );
 }

@@ -1,181 +1,192 @@
 import { Link } from 'react-router-dom';
+import { Callout, HeightTable } from '@/components/PostParts';
 
-/** Article bodies for src/data/posts.js. */
-export function MowingHeightPost() {
-  return (
+/* Journal article bodies, keyed by slug. Rendered inside .prose-tindal. */
+
+export const postBodies = {
+  'mowing-height-one-third-rule': () => (
     <>
       <p>
-        If one change would improve most lawns we see on the Westside, it is raising the mower deck. A lawn leaf too low has shorter roots, dries out
-        faster, lets sun reach weed seeds, and spends its energy regrowing leaf instead of spreading. Cutting at the right height for your grass is
-        free, and it does more than most products in a bag.
+        Every July the same thing happens on blocks across southeast Queens: lawns that looked thick in May turn straw-colored, crabgrass shows up
+        in the thin spots, and the sprinkler starts running every evening. Most of that damage starts months earlier, with a mower set too low.
       </p>
-
-      <h2>Start by knowing your grass</h2>
-      <p>Northeast Florida lawns are almost all warm-season grasses. A quick way to tell them apart:</p>
-      <ul className="ticks">
-        <li><strong>St. Augustine:</strong> wide, flat blades with a rounded tip, and thick runners (stolons) that crawl across the soil surface. The most common lawn in Jacksonville.</li>
-        <li><strong>Zoysia:</strong> finer, stiff blades and a dense, carpet-like feel underfoot.</li>
-        <li><strong>Bahia:</strong> coarse, tough blades and tall, Y-shaped seed heads in summer. Common on larger and unirrigated lots.</li>
-        <li><strong>Centipede:</strong> medium blades, a light apple-green colour, and a low, slow-growing habit.</li>
-        <li><strong>Bermuda:</strong> very fine blades, aggressive runners, and it needs full sun. Common on sports fields, less so in shaded yards.</li>
-      </ul>
-
-      <h2>The heights we use</h2>
       <p>
-        These ranges follow University of Florida IFAS Extension guidance for home lawns. Within each range, we go to the top end in shade, in summer
-        heat, and during drought.
+        The fix costs nothing. Raise the deck, mow a little more often, and follow one rule that turf scientists have repeated for decades.
       </p>
-      <div className="relative overflow-x-auto">
-        <table>
-          <caption className="sr-only">Recommended mowing heights by grass type</caption>
-          <thead>
-            <tr>
-              <th scope="col">Grass</th>
-              <th scope="col">Mowing height</th>
-              <th scope="col">Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>St. Augustine (standard)</td><td>3.5 to 4 inches</td><td>Taller in shade. Dwarf cultivars are kept lower, around 2 to 2.5 inches.</td></tr>
-            <tr><td>Zoysia</td><td>1 to 2 inches</td><td>Needs a sharp blade; dull blades shred the stiff leaves.</td></tr>
-            <tr><td>Bahia</td><td>3 to 4 inches</td><td>Seed heads grow fast in summer; regular cuts keep it tidy.</td></tr>
-            <tr><td>Centipede</td><td>1.5 to 2 inches</td><td>Low-maintenance grass that resents scalping.</td></tr>
-            <tr><td>Bermuda</td><td>0.5 to 1.5 inches</td><td>Best with a reel mower at the low end.</td></tr>
-          </tbody>
-        </table>
-      </div>
 
       <h2>The one-third rule</h2>
       <p>
-        Never remove more than a third of the blade in a single leaf. If St. Augustine kept at 4 inches has grown to 6 after a rainy fortnight, take it to
-        4.5 or 5 first, then back to 4 at the next visit. Cutting off half the plant at once shocks it, turns the lawn yellow-brown for days, and is how
-        most scalped patches start.
+        <strong>Never cut off more than one third of the grass blade in a single mowing.</strong> If you want the lawn to sit at three inches, mow
+        it when it reaches four and a half, not six.
       </p>
       <p>
-        This is also why the schedule matters. In the warm months, St. Augustine can add an inch or more a week, so weekly visits keep each leaf inside the
-        one-third limit. In the cooler months growth slows and every other week is usually enough.
+        Grass makes its food in the leaf. Take off too much at once and the plant has to pull stored energy out of its roots to regrow, so the
+        roots get shallower. Shallow roots dry out faster, which is exactly why a scalped lawn browns first in a heat wave.
       </p>
+      <Callout title="The quick math">
+        <p>Target height × 1.5 = the height at which it is time to mow.</p>
+        <p>Keep it at 3 in → mow at 4½ in. Keep it at 3½ in → mow at about 5¼ in.</p>
+      </Callout>
 
-      <h2>Three habits that matter as much as height</h2>
-      <h3>Keep blades sharp</h3>
+      <h2>Why higher is better here</h2>
       <p>
-        A dull blade tears grass instead of slicing it. The torn ends dry out and turn white or brown, and the wounds give fungus an easy way in. Look
-        closely at a blade after mowing: a clean edge means a sharp mower.
+        Lawns in Queens are almost all cool-season grasses: tall fescue, Kentucky bluegrass, perennial ryegrass, and fine fescues in the shady spots.
+        They grow hard in spring and fall and struggle through the hottest weeks of summer. Taller grass helps them through it in three ways:
       </p>
-      <h3>Change direction</h3>
-      <p>
-        Mowing the same pattern every week pushes the grass to lean one way and wears ruts where the wheels run. Alternating direction between visits keeps
-        the turf upright and the leaf even.
-      </p>
-      <h3>Leave the clippings</h3>
-      <p>
-        Short clippings fall between the blades and break down within days, returning nutrients to the soil. They do not cause thatch. Bag only when a
-        long, wet leaf would leave clumps that smother the grass underneath.
-      </p>
-
-      <h2>Signs your lawn is being leaf too short</h2>
-      <ul className="ticks">
-        <li>Brown or straw-coloured patches the day after mowing, especially on high spots and slopes.</li>
-        <li>Visible runners or bare soil between St. Augustine plants.</li>
-        <li>More weeds every month, even with treatments.</li>
-        <li>The lawn wilts on hot afternoons a day or two after watering.</li>
+      <ul>
+        <li>
+          <strong>Deeper roots.</strong> Leaf height and root depth track each other. A deeper root zone reaches moisture that a short lawn cannot.
+        </li>
+        <li>
+          <strong>Shaded soil.</strong> A taller canopy keeps the soil surface cooler and slows evaporation.
+        </li>
+        <li>
+          <strong>Fewer weeds.</strong> Crabgrass seed needs light on the soil to germinate. A dense, tall lawn simply blocks it.
+        </li>
       </ul>
+      <HeightTable />
       <p>
-        If that sounds familiar, raise the deck one notch at a time over two or three cuts. Most lawns thicken noticeably within a month. If you would
-        rather hand it over, our <Link to="/services/mowing-edging" className="link-u">mowing and edging service</Link> sets the height for your grass at the
-        first visit and keeps it there.
+        If you do not know what your lawn is, three inches is a safe middle for almost any Queens yard, nudged up to three and a half or four
+        inches from late June through August.
+      </p>
+
+      <h2>Sharp blades matter as much as height</h2>
+      <p>
+        Look closely at the tips of the grass a day after mowing. Clean, square tips mean a sharp blade. Ragged, shredded tips that turn white or
+        tan mean the mower is tearing the grass instead of cutting it. Torn tips lose more water and give disease an easy way in. A blade that is
+        sharpened a few times a season makes the whole lawn look greener from the sidewalk.
+      </p>
+
+      <h2>Leave the clippings</h2>
+      <p>
+        When you follow the one-third rule, the clippings are short enough to fall down between the blades and break down within days. They return
+        nitrogen to the soil, and they do not cause thatch: thatch is built from roots and stems, not leaf clippings. Bag clippings only when the
+        grass got away from you and they would sit in clumps on top of the lawn.
+      </p>
+
+      <h2>Got behind? Come down in stages</h2>
+      <p>
+        After a vacation or a rainy stretch, the temptation is to cut the lawn straight back to where it was. Instead, take a third off, wait a few
+        days, and take another third. It looks a little shaggy for a week; it saves the lawn from a scalp that can take a month to recover.
+      </p>
+
+      <h2>The exception: the last mow of the year</h2>
+      <p>
+        In late fall, once growth has slowed, the final cut can drop to around two and a half inches. Shorter grass going into winter is less likely
+        to mat down under leaves and snow, which helps prevent snow mold in spring.
+      </p>
+
+      <Callout title="Mowing checklist">
+        <p>☐ Deck set to about 3 in (3½ – 4 in in midsummer)</p>
+        <p>☐ Mow when the grass is half again as tall as your target</p>
+        <p>☐ Blade sharpened at least two or three times a season</p>
+        <p>☐ Clippings left on the lawn unless they clump</p>
+        <p>☐ Change mowing direction each time</p>
+        <p>☐ Skip the soaking-wet days</p>
+      </Callout>
+      <p>
+        That is exactly how we mow on our weekly routes. If you would rather hand it off, see{' '}
+        <Link to="/services/mowing-edging">mowing &amp; edging</Link> or <Link to="/quote">get a quote</Link>.
       </p>
     </>
-  );
-}
+  ),
 
-export function WateringPost() {
-  return (
+  'september-aeration-overseeding': () => (
     <>
       <p>
-        Overwatering kills more Jacksonville lawns than drought does. Daily sprinkling keeps roots shallow, feeds fungus and invites weeds that love wet
-        soil. Lawns do better with deeper, less frequent watering, and Northeast Florida’s watering rules push you that way anyway.
+        If your lawn came out of summer thin, patchy or worn down to dirt where the kids and the dog run, the next six weeks matter more than the
+        rest of the year combined. In the New York area, late August through September is the best time to aerate and overseed a cool-season lawn,
+        and it is not close.
       </p>
 
-      <h2>Your allowed watering days</h2>
-      <p>
-        Duval County is in the St. Johns River Water Management District, which sets landscape irrigation days by address and by season. At the time of
-        writing, the schedule is:
-      </p>
-      <div className="relative overflow-x-auto">
-        <table>
-          <caption className="sr-only">St. Johns River Water Management District watering days</caption>
-          <thead>
-            <tr>
-              <th scope="col">Address</th>
-              <th scope="col">Daylight saving time</th>
-              <th scope="col">Eastern standard time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Odd-numbered or no address</td><td>Wednesday and Saturday</td><td>Saturday</td></tr>
-            <tr><td>Even-numbered address</td><td>Thursday and Sunday</td><td>Sunday</td></tr>
-            <tr><td>Non-residential</td><td>Tuesday and Friday</td><td>Tuesday</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        On every allowed day, do not water between 10 am and 4 pm, and run no zone longer than an hour. During a declared water shortage the district
-        can leaf these days further, and some cities add rules of their own, so check the current schedule on the{' '}
-        <a href="https://www.sjrwmd.com/wateringrestrictions/" target="_blank" rel="noopener noreferrer" className="link-u">
-          district’s watering restrictions page<span className="sr-only"> (opens in a new tab)</span>
-        </a>{' '}
-        before setting a new timer.
-      </p>
-      <p>
-        The days switch twice a year with the clocks. A timer nobody touched since spring will either water twice a week through the winter or once a
-        week through the summer. Put a reminder on your phone for both time changes.
-      </p>
-
-      <h2>How much water to put down</h2>
-      <p>
-        Aim for about half to three quarters of an inch per watering. That wets the root zone of a healthy St. Augustine lawn without leaving water
-        sitting on the surface.
-      </p>
-      <h3>The can test</h3>
-      <ul className="ticks">
-        <li>Set five or six empty, straight-sided cans (tuna or cat-food tins work) around one zone.</li>
-        <li>Run that zone for 15 minutes.</li>
-        <li>Measure the depth in each can and take the average.</li>
-        <li>If the average is a quarter inch, that zone needs about 30 to 45 minutes to deliver half to three quarters of an inch.</li>
+      <h2>Why fall beats spring</h2>
+      <ul>
+        <li>
+          <strong>The soil is still warm.</strong> Seed germinates faster in warm soil, and in September the ground holds summer heat long after the
+          air has cooled.
+        </li>
+        <li>
+          <strong>The air is cooling.</strong> Seedlings are not fighting July heat the moment they sprout.
+        </li>
+        <li>
+          <strong>Less competition.</strong> Crabgrass and other summer annuals are finishing their life cycle and die off with the first frost,
+          leaving room for new grass.
+        </li>
+        <li>
+          <strong>Time to root.</strong> Seed down by mid to late September has roughly two months to establish before the ground freezes, and
+          another cool spring after that to thicken up before summer.
+        </li>
       </ul>
       <p>
-        Repeat for each zone: spray heads and rotors put down water at very different rates, so one run time rarely suits the whole yard. If the cans in
-        one zone vary a lot, a head is blocked, tilted or missing.
+        Spring seeding works, but new grass has only a few months before its first summer, and spring crabgrass preventers can stop grass seed from
+        germinating too.
       </p>
 
-      <h2>Signs the lawn actually needs water</h2>
-      <ul className="ticks">
-        <li><strong>Folded blades:</strong> St. Augustine and Bahia fold their blades lengthwise to save moisture.</li>
-        <li><strong>Blue-grey tint:</strong> stressed patches turn a dull blue-grey before they go brown.</li>
-        <li><strong>Footprints that stay:</strong> walk across the lawn; if the prints are still there after half an hour, it is thirsty.</li>
+      <h2>Why aerate first</h2>
+      <p>
+        Queens yards take a beating: foot traffic, kids, dogs, parked trash cans, and soil that was often compacted during construction. Compacted
+        soil keeps air, water and roots out. A core aerator pulls finger-sized plugs of soil out of the ground every few inches, which relieves the
+        compaction and gives each seed a pocket of loose soil to fall into.
+      </p>
+      <p>
+        <strong>Core aeration, not spike aeration.</strong> Spikes push holes into the soil and can pack the sides tighter. Coring removes soil,
+        which is what actually relieves compaction.
+      </p>
+
+      <h2>The steps</h2>
+      <ol>
+        <li>
+          <strong>Mow lower than usual</strong>, to around two inches, and bag the clippings this once, so seed can reach the soil.
+        </li>
+        <li>
+          <strong>Aerate when the soil is moist</strong>, not soaked and not bone dry. A day after a good rain or a deep watering is ideal. Make two
+          passes on heavily compacted areas.
+        </li>
+        <li>
+          <strong>Overseed</strong> with a cool-season mix suited to the spot: mostly tall fescue for sunny yards, fine fescues for shade under street
+          trees. Spread half the seed in one direction and half at right angles.
+        </li>
+        <li>
+          <strong>Leave the plugs.</strong> They crumble back into the lawn in a week or two and act as a light top-dressing for the seed.
+        </li>
+        <li>
+          <strong>Water lightly and often.</strong> The top inch of soil needs to stay moist until the seed germinates. That usually means short
+          waterings once or twice a day for the first two to three weeks, then fewer, deeper waterings as the grass fills in.
+        </li>
+        <li>
+          <strong>Hold the first mow</strong> until the new grass reaches three and a half to four inches, and use a sharp blade so seedlings are cut,
+          not pulled.
+        </li>
+      </ol>
+
+      <Callout title="A note on fertilizer in New York">
+        <p>
+          New York’s nutrient runoff law limits lawn fertilizer that contains phosphorus. It is allowed when you are establishing a new lawn or when
+          a soil test shows the soil needs it. No lawn fertilizer may be applied between December 1 and April 1, and any that lands on a sidewalk
+          or driveway should be swept back up, not hosed into the street.
+        </p>
+        <p>If you are not sure what your soil needs, a soil test is inexpensive and takes the guesswork out.</p>
+      </Callout>
+
+      <h2>What to expect</h2>
+      <p>
+        Perennial ryegrass is usually up in about a week, tall fescue in one to two weeks, and Kentucky bluegrass can take three weeks or more. The
+        lawn will look patchy and uneven for a while, which is normal. By late October, the new grass should be blending in, and the real payoff
+        shows the following May.
+      </p>
+
+      <h2>Mistakes that waste the seed</h2>
+      <ul>
+        <li>Letting the soil dry out for a day during germination. Seedlings that dry out do not come back.</li>
+        <li>Seeding too late. Grass that sprouts in late October often does not survive its first winter.</li>
+        <li>Raking leaves hard over new grass. Use a light touch or a blower on low.</li>
+        <li>Using a crabgrass preventer at the same time. It stops grass seed as well as weeds.</li>
       </ul>
-      <p>
-        If your lawn shows none of these, you can skip a watering day. In the summer rainy season, a rain sensor or soil moisture sensor on the
-        controller will often skip for you. Many systems have one that has simply stopped working.
-      </p>
 
-      <h2>When to water</h2>
       <p>
-        Early morning, ideally finishing by sunrise. Less water is lost to wind and evaporation, and the grass dries as the sun comes up. Evening watering
-        leaves the blades wet overnight, which is how many fungus problems start in our humid summers.
-      </p>
-
-      <h2>New sod is the exception</h2>
-      <p>
-        Newly laid sod needs light, frequent watering until it roots, and the district allows extra watering for new landscaping for a limited period.
-        If we lay your sod, you get a written schedule for those first weeks based on the current rules.
-      </p>
-      <p>
-        Brown stripes, wet spots or a timer you have never opened? An{' '}
-        <Link to="/services/irrigation-checks" className="link-u">irrigation check</Link> walks every zone, fixes the heads and sets the controller to your
-        days.
+        We run aeration and overseeding through September each year. See <Link to="/services/aeration-overseeding">aeration &amp; overseeding</Link>{' '}
+        or <Link to="/quote">request a quote</Link> to get on the schedule.
       </p>
     </>
-  );
-}
+  ),
+};

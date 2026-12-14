@@ -1,57 +1,66 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { sized } from '@/lib/img';
 import { useFocusTrap, useScrollLock } from '@/lib/hooks';
+import { sized } from '@/lib/img';
 
-/** Modal photo viewer: ← → to move, Esc to close, focus trapped and returned. */
+/** Full-screen photo viewer with keyboard arrows, focus trap and a counter. */
 export default function Lightbox({ items, index, onClose, onIndex }) {
-  const dialogRef = useRef(null);
-  const item = items[index];
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, onClose);
+  const ref = useRef(null);
+  const open = index !== null;
+  useScrollLock(open);
+  useFocusTrap(ref, open, onClose);
 
   useEffect(() => {
+    if (!open) return;
     const onKey = (e) => {
       if (e.key === 'ArrowRight') onIndex((index + 1) % items.length);
-      else if (e.key === 'ArrowLeft') onIndex((index - 1 + items.length) % items.length);
+      if (e.key === 'ArrowLeft') onIndex((index - 1 + items.length) % items.length);
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [index, items.length, onIndex]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, index, items.length, onIndex]);
 
-  if (!item) return null;
-  const go = (d) => onIndex((index + d + items.length) % items.length);
-  const navBtn = 'leaf absolute top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center text-ink hover:text-lagoon';
+  if (!open) return null;
+  const item = items[index];
   return (
     <div
-      ref={dialogRef}
+      ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${items.length}: ${item.caption}`}
-      className="fixed inset-0 z-[90] grid animate-fade grid-rows-[auto_1fr_auto] bg-sand/[0.97]"
+      aria-label={`Photo ${index + 1} of ${items.length}: ${item.title}`}
+      className="on-dark fixed inset-0 z-[90] flex animate-fade flex-col bg-loam/[0.97]"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="frame flex items-center justify-between gap-4 py-4">
-        <p className="font-display text-2xl font-semibold" aria-live="polite">
-          {String(index + 1).padStart(2, '0')}
-          <span className="text-muted"> / {String(items.length).padStart(2, '0')}</span>
+      <div className="frame flex items-center justify-between py-4">
+        <p className="num text-[0.95rem] text-haze" aria-live="polite">
+          {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
         </p>
-        <button type="button" onClick={onClose} data-autofocus aria-label="Close photo viewer" className="btn-primary !min-h-[48px] !px-4">
-          <X aria-hidden="true" />
-          <span className="max-sm:sr-only">Close</span>
+        <button type="button" data-autofocus onClick={onClose} className="btn-light !min-h-[46px] !px-4" aria-label="Close photo viewer">
+          <X aria-hidden="true" /> Close
         </button>
       </div>
-      <div className="relative flex min-h-0 items-center justify-center px-4 sm:px-24" onClick={(e) => e.target === e.currentTarget && onClose()}>
-        <img key={item.src} src={sized(item.src, 1600)} alt={item.alt} className="clip-leaf max-h-full max-w-full animate-fade object-contain" />
-        <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className={`${navBtn} left-2 sm:left-6`}>
-          <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
+        <img key={item.src} src={sized(item.src, 1800)} alt={item.alt} className="clip-cut-lg max-h-full max-w-full animate-fade object-contain" />
+        <button
+          type="button"
+          onClick={() => onIndex((index - 1 + items.length) % items.length)}
+          className="btn-light absolute left-2 top-1/2 !h-12 !min-h-0 !w-12 -translate-y-1/2 !p-0 sm:left-5"
+          aria-label="Previous photo"
+        >
+          <ChevronLeft aria-hidden="true" />
         </button>
-        <button type="button" onClick={() => go(1)} aria-label="Next photo" className={`${navBtn} right-2 sm:right-6`}>
-          <ChevronRight className="h-6 w-6" aria-hidden="true" />
+        <button
+          type="button"
+          onClick={() => onIndex((index + 1) % items.length)}
+          className="btn-light absolute right-2 top-1/2 !h-12 !min-h-0 !w-12 -translate-y-1/2 !p-0 sm:right-5"
+          aria-label="Next photo"
+        >
+          <ChevronRight aria-hidden="true" />
         </button>
       </div>
-      <div className="frame flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
-        <p className="font-display text-xl font-semibold sm:text-2xl">{item.caption}</p>
-        <p className="text-sm text-muted">{item.category}</p>
+      <div className="frame py-5">
+        <p className="font-display text-[1.25rem] font-bold">{item.title}</p>
+        <p className="mt-1 max-w-2xl text-haze">{item.caption}</p>
       </div>
     </div>
   );

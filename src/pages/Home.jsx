@@ -1,164 +1,197 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { CtaPanel, Disclosure, Eyebrow, LeafGlyph, Reveal } from '@/components/ui';
+import { AccordionItem } from '@/components/Accordion';
+import { ArrowLink, CtaBand, CutMark, Eyebrow, QuoteButtons, Reveal, SectionHead } from '@/components/ui';
 import { site } from '@/config/site';
+import { faqGroups, gallery, photos, processSteps } from '@/data/content';
 import { services } from '@/data/services';
-import { serviceIcon } from '@/data/icons';
-import { faqGroups, photos, process } from '@/data/content';
+import { useOpenNow } from '@/lib/hooks';
 
-const grasses = ['St. Augustine', 'Zoysia', 'Bahia', 'Centipede', 'Bermuda'];
-
-/** Bento hero: headline tile, photo tile, walk-through tile and call tile. */
 function Hero() {
+  const { open, today } = useOpenNow(site.hours, site.timeZone);
   return (
-    <section aria-labelledby="hero-title" className="frame pb-6 pt-6 sm:pt-10">
-      <div className="grid gap-4 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
-        <div className="leaf leaf-xl flex animate-rise flex-col justify-between p-7 sm:p-12 lg:col-span-7 lg:row-span-2">
-          <div>
-            <Eyebrow>Lawn care · Jacksonville Westside</Eyebrow>
-            <h1 id="hero-title" className="mt-6 text-giant">
-              Sharp edges. Clean beds.{' '}
-              <span className="relative inline-block text-lagoon">
-                Same crew.
-                <span aria-hidden="true" className="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-marigold/70" />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-fog pt-[120px] lg:min-h-[44rem] lg:pt-0">
+      {/* Photo with a diagonal cut along its left edge, bleeding to the right of the viewport. */}
+      <div className="relative h-[19rem] xs:h-[23rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
+        <div className="absolute inset-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,0_88%)] lg:[clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]">
+          <Img {...photos.heroBlock} priority sizes="(min-width:1024px) 56vw, 100vw" className="settle h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-t from-loam/25 to-transparent" aria-hidden="true" />
+        </div>
+        {/* The signature cut: an orange double stripe riding the diagonal. */}
+        <div aria-hidden="true" className="absolute -left-2 bottom-0 top-0 hidden w-[24%] lg:block">
+          <div className="absolute inset-0 bg-orange [clip-path:polygon(88%_0,100%_0,9%_100%,-3%_100%)]" />
+          <div className="absolute inset-0 bg-orange/50 [clip-path:polygon(76%_0,83%_0,-8%_100%,-15%_100%)]" />
+        </div>
+        <p className="chamfer absolute bottom-10 right-4 max-w-[15rem] px-4 py-3 text-[0.85rem] font-medium text-loam sm:right-8 lg:bottom-12" style={{ '--c': '#F7F8F3', '--cut': '10px' }}>
+          <span className="block font-display text-[1rem] font-bold">Jamaica, Queens</span>
+          Front yards, backyards and the strip by the curb.
+        </p>
+      </div>
+
+      <div className="frame relative grid lg:min-h-[44rem] lg:grid-cols-[48%_1fr] lg:items-center">
+        <div className="relative z-10 pb-14 pt-10 lg:py-[150px] lg:pr-6">
+          <Eyebrow className="animate-rise text-muted">Lawn care · Southeast Queens</Eyebrow>
+          <h1 id="hero-title" className="mt-5 animate-rise text-poster [animation-delay:80ms]">
+            Sharp lawns, <span className="relative whitespace-nowrap">block by<span aria-hidden="true" className="absolute -bottom-1 left-0 right-0 h-3 bg-[repeating-linear-gradient(115deg,#F25A1E_0_7px,transparent_7px_12px)]" /></span> block.
+          </h1>
+          <p className="mt-7 max-w-[34rem] animate-rise text-[1.16rem] text-muted [animation-delay:160ms]">
+            {site.name} mows, edges, trims and cleans up yards across Jamaica and southeast Queens, on a set day each week, with every edge cut and every
+            walk blown clean.
+          </p>
+          <QuoteButtons className="mt-9 animate-rise [animation-delay:240ms]" />
+          <p className="mt-8 flex animate-rise items-center gap-2.5 text-[0.95rem] text-muted [animation-delay:320ms]">
+            <span className={`h-2.5 w-2.5 ${open ? 'bg-fern' : 'bg-muted/50'}`} aria-hidden="true" />
+            {open ? (
+              <span>
+                <strong className="font-semibold text-loam">Open now</strong>, phones answered until {today?.value.split('– ')[1]}
               </span>
-            </h1>
-            <p className="mt-7 max-w-lg text-lg text-muted">
-              Mowing, hedges, beds, sod and cleanup for homes from Cedar Hills to Ortega, on a fixed route day, by people who learn your yard.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link to="/quote" className="btn-primary">
-                Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
-              </Link>
-              <Link to="/services" className="btn-ghost">
-                See all services
-              </Link>
-            </div>
-          </div>
-          <div className="mt-10 border-t border-line pt-6">
-            <p className="text-xs font-bold uppercase tracking-tag text-muted">Mower set for your grass</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {grasses.map((g) => (
-                <li key={g} className="rounded-full bg-sand px-3.5 py-1.5 text-sm font-semibold">
-                  {g}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="clip-leaf relative min-h-[300px] animate-rise lg:col-span-5" style={{ '--r': '3.25rem' }}>
-          <Img src={photos.heroHouse.src} alt={photos.heroHouse.alt} priority sizes="(min-width:1024px) 34vw, 100vw" className="absolute inset-0 h-full w-full" />
-        </div>
-
-        <div className="grid animate-rise gap-4 sm:grid-cols-2 lg:col-span-5">
-          <div className="on-dark leaf leaf-lg flex flex-col justify-between p-6" style={{ '--c': '#1E2140' }}>
-            <LeafGlyph className="h-7 w-7" />
-            <div className="mt-6">
-              <p className="text-lg font-bold leading-tight">Free walk-through</p>
-              <p className="mt-1 text-sm text-mist">A flat, written price within one business day.</p>
-            </div>
-          </div>
-          <a
-            href={site.phoneHref}
-            className="focus-on-accent leaf leaf-lg group flex flex-col justify-between p-6 text-ink"
-            style={{ '--c': '#F4B63F' }}
-          >
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-marigold transition-transform group-hover:rotate-12">
-              <Phone className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="mt-6 block">
-              <span className="block text-sm font-semibold">Talk to a person</span>
-              <span className="block whitespace-nowrap text-lg font-extrabold tracking-tight xl:text-xl">{site.phoneDisplay}</span>
-            </span>
-          </a>
+            ) : (
+              <span>
+                <strong className="font-semibold text-loam">Closed right now.</strong> Leave a quote request and we reply next business day.
+              </span>
+            )}
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-/** Services as a bento: one feature tile with a photo, five compact tiles. */
-function ServiceBento() {
-  const [lead, ...rest] = services;
+/** A tilted ribbon of service names separated by cut marks. */
+function Ribbon() {
+  const words = ['Mowing', 'Edging', 'Hedges', 'Spring cleanup', 'Aeration', 'Overseeding', 'Mulch', 'Fall leaves', 'Sod'];
+  const row = [...words, ...words];
   return (
-    <section aria-labelledby="services-title" className="frame py-20 sm:py-28">
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+    <div className="relative z-10 -my-4 overflow-hidden py-4" aria-hidden="true">
+      <div className="on-dark -rotate-[1.6deg] scale-105 border-y-4 border-orange py-4">
+        <div className="flex w-max animate-ribbon gap-8 whitespace-nowrap font-display text-[1.35rem] font-bold tracking-[-0.02em] motion-reduce:animate-none">
+          {row.map((w, i) => (
+            <span key={i} className="flex items-center gap-8">
+              {w}
+              <CutMark className="h-4 w-6" />
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Statement() {
+  return (
+    <section aria-labelledby="statement-title" className="pb-24 pt-24 md:pb-32 md:pt-32">
+      <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-7">
-          <Eyebrow>What we do</Eyebrow>
-          <h2 id="services-title" className="mt-5 text-huge">
-            Six services, one crew that knows your yard.
+          <Eyebrow className="text-muted">Why it matters here</Eyebrow>
+          <h2 id="statement-title" className="mt-5 text-headline">
+            In Queens, your lawn is <em className="not-italic text-fern">the first thing</em> everyone on the block sees.
           </h2>
+          <div className="mt-8 grid gap-6 text-[1.08rem] text-muted sm:grid-cols-2">
+            <p>
+              Yards here are small and sit right on the sidewalk. There is nowhere for a ragged edge or a shaggy strip by the curb to hide, so the
+              details carry the whole look.
+            </p>
+            <p>
+              That is the work we are built around: the line along the walk, the fence corners a mower cannot reach, the hedge by the stoop, and a
+              lawn kept tall enough to stay green through August.
+            </p>
+          </div>
+          <ArrowLink to="/about" className="mt-8 text-loam decoration-orange hover:text-fern">
+            How we work
+          </ArrowLink>
         </Reveal>
-        <Reveal delay="1" className="text-lg text-muted lg:col-span-5">
-          Most clients start with weekly mowing and add hedges, beds or an irrigation check once we have seen what the yard needs.
+        <Reveal delay={120} className="relative lg:col-span-5">
+          <Img {...photos.twoFamily} sizes="(min-width:1024px) 38vw, 100vw" className="clip-cut-lg aspect-[4/5] w-full" />
+          <div className="chamfer absolute -bottom-6 -left-3 max-w-[16rem] p-5 sm:-left-8" style={{ '--c': '#23483A', '--cut': '14px' }}>
+            <p className="font-display text-[2.4rem] font-extrabold leading-none text-fog">3 in</p>
+            <p className="mt-2 text-[0.92rem] text-haze">Where we keep most Queens lawns: tall enough to shade out crabgrass.</p>
+          </div>
         </Reveal>
       </div>
+    </section>
+  );
+}
 
-      <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Reveal as="li" className="md:col-span-2 lg:row-span-2">
-          <Link to={`/services/${lead.slug}`} className="group relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden rounded-[3.25rem_0.35rem_3.25rem_0.35rem]">
-            <Img src={lead.photo.src} alt="" sizes="(min-width:1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
-            <span className="relative p-7 text-canvas sm:p-9">
-              <span className="inline-block rounded-full bg-marigold px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-ink">Weekly or every other week</span>
-              <span className="mt-4 block text-[2rem] font-bold leading-tight">{lead.name}</span>
-              <span className="mt-2 block max-w-md text-canvas/90">{lead.summary}</span>
-              <span className="mt-5 inline-flex items-center gap-2 font-bold text-marigold">
-                Details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </span>
-          </Link>
-        </Reveal>
-        {rest.map((s, i) => {
-          const Icon = serviceIcon(s.icon);
-          return (
-            <Reveal as="li" key={s.slug} delay={String((i % 2) + 1)} className={i === 4 ? 'md:col-span-2 lg:col-span-4' : ''}>
-              <Link to={`/services/${s.slug}`} className="leaf group flex h-full flex-col p-6 transition-colors hover:[--c:#ECE4D4]">
-                <span className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-[0.9rem_0.2rem_0.9rem_0.2rem] bg-lagoon text-paper">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <ArrowUpRight className="h-5 w-5 text-muted transition-colors group-hover:text-lagoon" aria-hidden="true" />
-                </span>
-                <span className="mt-6 block text-[1.2rem] font-bold leading-tight">{s.name}</span>
-                <span className="mt-2 block text-[0.95rem] text-muted">{s.summary}</span>
-              </Link>
-            </Reveal>
-          );
-        })}
-      </ul>
+function ServicesList() {
+  const [active, setActive] = useState(0);
+  const current = services[active];
+  return (
+    <section aria-labelledby="services-title" className="border-t border-rule bg-paper py-24 md:py-32">
+      <div className="frame">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead eyebrow="Services" title="Six jobs, done properly." id="services-title" />
+          <ArrowLink to="/services" className="text-loam decoration-orange hover:text-fern">
+            All service details
+          </ArrowLink>
+        </div>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_1fr]">
+          <ol className="border-t-2 border-loam">
+            {services.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <li key={s.slug} className="border-b border-rule">
+                  <Link
+                    to={`/services/${s.slug}`}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-1 py-6 sm:items-center"
+                  >
+                    <span className="num pt-1 text-[0.95rem] text-muted sm:pt-0">{String(i + 1).padStart(2, '0')}</span>
+                    <span>
+                      <span className="flex items-center gap-3 font-display text-[1.5rem] font-bold leading-tight tracking-[-0.025em] transition-colors group-hover:text-fern sm:text-[1.85rem]">
+                        <Icon className="hidden h-6 w-6 text-ember sm:block" aria-hidden="true" />
+                        {s.name}
+                      </span>
+                      <span className="mt-1.5 block max-w-xl text-[0.99rem] text-muted">{s.short}</span>
+                    </span>
+                    <span
+                      className="chamfer grid h-11 w-11 place-items-center text-loam transition-colors"
+                      style={{ '--c': active === i ? '#F25A1E' : '#ECEEE5', '--cut': '9px' }}
+                      aria-hidden="true"
+                    >
+                      <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="relative hidden lg:block">
+            <div className="sticky top-32">
+              <Img key={current.slug} {...current.photo} sizes="40vw" className="clip-cut-lg aspect-[4/5] w-full animate-fade" />
+              <div className="mt-4 flex items-baseline justify-between gap-4 text-[0.95rem]">
+                <p className="font-semibold">{current.name}</p>
+                <p className="text-muted">{current.season}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
 
 function Process() {
   return (
-    <section aria-labelledby="process-title" className="on-dark relative overflow-hidden py-20 sm:py-28">
-      <div aria-hidden="true" className="fronds-dark absolute -bottom-24 -right-16 h-64 w-64 rounded-[0_100%_0_100%]" />
-      <div className="frame relative">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-7">
-            <Eyebrow>Getting started</Eyebrow>
-            <h2 id="process-title" className="mt-5 text-huge">
-              From first call to first cut in four steps.
-            </h2>
-          </Reveal>
-          <Reveal delay="1" className="lg:col-span-5 lg:text-right">
-            <Link to="/quote" className="btn-marigold">
-              Start step one <ArrowRight className="arrow" aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-        <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {process.map((p, i) => (
-            <Reveal as="li" key={p.step} delay={String(i)} className="leaf leaf-lg relative flex flex-col p-7">
-              <span className="text-5xl font-extrabold leading-none tracking-tight text-marigold">{p.step}</span>
-              <h3 className="mt-6 text-[1.3rem]">{p.title}</h3>
-              <p className="mt-3 flex-1 text-mist">{p.body}</p>
-              <p className="mt-6 inline-flex w-fit rounded-full bg-ink px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-lagoon-soft">{p.time}</p>
+    <section aria-labelledby="process-title" className="on-dark stripes-loam py-24 md:py-32">
+      <div className="frame">
+        <SectionHead
+          dark
+          eyebrow="How it works"
+          id="process-title"
+          title="From first call to your day on the route."
+          intro="A walk-through, a written quote and a set day of the week. That is the whole process."
+        />
+        <ol className="mt-16 grid gap-px bg-rule-dark sm:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((s, i) => (
+            <Reveal as="li" key={s.n} delay={i * 90} className="relative bg-loam p-7 pt-8 lg:min-h-[19rem]">
+              <span className="num block text-[3.5rem] leading-none text-orange">{s.n}</span>
+              <h3 className="mt-8 text-[1.35rem] leading-tight">{s.title}</h3>
+              <p className="mt-3 text-[0.99rem] text-haze">{s.text}</p>
             </Reveal>
           ))}
         </ol>
@@ -167,59 +200,109 @@ function Process() {
   );
 }
 
-function GalleryTeaser() {
-  const tiles = [photos.aerialStripes, photos.hedgeShears, photos.mulchHands, photos.sprinklerLow];
+function Year() {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // [label, start month index, end month index (inclusive), colour class]
+  const bands = [
+    ['Spring cleanup', 2, 3, 'bg-straw text-loam'],
+    ['Mowing & edging', 3, 10, 'bg-fern text-fog'],
+    ['Beds & mulch', 3, 5, 'bg-loam text-fog'],
+    ['Hedges', 4, 8, 'bg-straw text-loam'],
+    ['Aerate & overseed', 7, 9, 'bg-orange text-loam'],
+    ['Fall leaves', 9, 11, 'bg-loam text-fog'],
+  ];
   return (
-    <section aria-labelledby="work-title" className="frame py-20 sm:py-28">
-      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-        <Reveal>
-          <Eyebrow>The work</Eyebrow>
-          <h2 id="work-title" className="mt-5 max-w-2xl text-huge">
-            Stripes, edges and beds you notice from the street.
-          </h2>
-        </Reveal>
-        <Reveal delay="1">
-          <Link to="/gallery" className="btn-ghost shrink-0">
-            Open the gallery <ArrowRight className="arrow" aria-hidden="true" />
-          </Link>
+    <section aria-labelledby="year-title" className="py-24 md:py-32">
+      <div className="frame">
+        <SectionHead
+          eyebrow="The Queens lawn year"
+          id="year-title"
+          title="What happens when."
+          intro="Cool-season grass has two growing peaks, spring and fall. The calendar follows them."
+        />
+        <Reveal className="relative mt-12 overflow-x-auto pb-2">
+          <div className="min-w-[44rem]">
+            <div className="grid grid-cols-12 border-b-2 border-loam pb-2">
+              {months.map((m) => (
+                <span key={m} className="num text-[0.85rem] text-muted">
+                  {m}
+                </span>
+              ))}
+            </div>
+            <ul className="relative mt-3 space-y-2" aria-label="Seasonal services by month">
+              {bands.map(([label, a, b, cls]) => (
+                <li key={label} className="grid grid-cols-12">
+                  <span
+                    className={`flex min-h-[44px] items-center px-4 text-[0.95rem] font-semibold ${cls}`}
+                    style={{
+                      gridColumn: `${a + 1} / ${b + 2}`,
+                      clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)',
+                    }}
+                  >
+                    {label}
+                    <span className="sr-only">
+                      : {months[a]} to {months[b]}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </div>
-      <div className="mt-12 grid auto-rows-[180px] grid-cols-2 gap-4 md:auto-rows-[220px] md:grid-cols-4">
-        {tiles.map((t, i) => (
-          <Reveal
-            key={t.src}
-            delay={String(i)}
-            className={`clip-leaf relative ${i === 0 ? 'col-span-2 row-span-2' : i === 3 ? 'col-span-2' : ''}`}
-            style={{ '--r': i === 0 ? '3.25rem' : '2rem' }}
-          >
-            <Img src={t.src} alt={t.alt} sizes={i === 0 ? '(min-width:768px) 45vw, 100vw' : '(min-width:768px) 25vw, 50vw'} className="absolute inset-0 h-full w-full" />
-          </Reveal>
-        ))}
+    </section>
+  );
+}
+
+function GalleryTeaser() {
+  const picks = [gallery[0], gallery[3], gallery[1], gallery[4]];
+  return (
+    <section aria-labelledby="gallery-title" className="bg-straw/60 py-24 md:py-32">
+      <div className="frame">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead eyebrow="Gallery" id="gallery-title" title="The finish we work to." />
+          <Link to="/gallery" className="btn-dark">
+            Open the gallery <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-[15rem_15rem]">
+          {picks.map((p, i) => {
+            const layout = [
+              'col-span-2 lg:col-span-6 lg:row-span-2',
+              'lg:col-span-3',
+              'lg:col-span-3 lg:row-span-2',
+              'lg:col-span-3',
+            ][i];
+            return (
+              <Reveal key={p.title} delay={i * 70} className={`group relative overflow-hidden ${layout} ${i === 0 ? 'aspect-[4/3] lg:aspect-auto' : 'aspect-square lg:aspect-auto'}`}>
+                <Img src={p.src} alt={p.alt} sizes="(min-width:1024px) 40vw, 50vw" className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${i === 0 ? 'clip-cut-lg' : 'clip-cut'}`} />
+                <p className="pointer-events-none absolute bottom-3 left-3 bg-loam px-3 py-1.5 text-[0.85rem] font-semibold text-fog">{p.title}</p>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
 function FaqTeaser() {
-  const items = faqGroups.map((g) => g.items[0]);
+  const items = [faqGroups[0].items[0], faqGroups[1].items[0], faqGroups[1].items[2], faqGroups[2].items[0]];
   return (
-    <section aria-labelledby="faq-title" className="frame grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
-      <Reveal className="lg:col-span-4">
-        <Eyebrow>Before you ask</Eyebrow>
-        <h2 id="faq-title" className="mt-5 text-[2rem] sm:text-[2.4rem]">
-          Questions we hear on every walk-through.
-        </h2>
-        <Link to="/faq" className="btn-ghost mt-8">
-          Read the full FAQ <ArrowRight className="arrow" aria-hidden="true" />
-        </Link>
-      </Reveal>
-      <Reveal delay="1" className="lg:col-span-8">
-        {items.map((f, i) => (
-          <Disclosure key={f.q} q={f.q} defaultOpen={i === 0}>
-            <p>{f.a}</p>
-          </Disclosure>
-        ))}
-      </Reveal>
+    <section aria-labelledby="faq-title" className="py-24 md:py-32">
+      <div className="frame grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+        <Reveal>
+          <SectionHead eyebrow="Questions" id="faq-title" title="Asked on almost every walk-through." />
+          <ArrowLink to="/faq" className="mt-8 text-loam decoration-orange hover:text-fern">
+            Read every answer
+          </ArrowLink>
+        </Reveal>
+        <Reveal delay={100} className="border-t-2 border-loam">
+          {items.map((it) => (
+            <AccordionItem key={it.q} q={it.q} a={it.a} />
+          ))}
+        </Reveal>
+      </div>
     </section>
   );
 }
@@ -227,16 +310,18 @@ function FaqTeaser() {
 export default function Home() {
   return (
     <>
-      <Seo description="Dolel LLC: lawn care in Jacksonville, FL. Mowing and edging, hedge trimming, mulch and beds, sod, yard and storm cleanup and irrigation checks across the Westside, Ortega, Avondale and Orange Park. Free walk-through." />
+      <Seo
+        description={`${site.name}: lawn care in Jamaica, Queens. Weekly mowing and edging, hedges, spring and fall cleanups, aeration and overseeding, mulch and sod across southeast Queens. Free walk-through and quote.`}
+      />
       <Hero />
-      <ServiceBento />
+      <Ribbon />
+      <Statement />
+      <ServicesList />
       <Process />
+      <Year />
       <GalleryTeaser />
       <FaqTeaser />
-      <CtaPanel
-        title="Your yard, on our route."
-        body="Tell us about the lawn in three minutes. We walk it with you, then send a flat price in writing."
-      />
+      <CtaBand title="Get on the route before the spring rush." text="Tell us about the yard in about two minutes. We call or text within one business day to set up a free walk-through." />
     </>
   );
 }

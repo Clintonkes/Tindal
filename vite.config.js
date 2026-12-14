@@ -13,7 +13,7 @@ const SITE_URL = (process.env.SITE_URL || site.deploy.domain || site.deploy.gith
 /** Emits sitemap.xml and robots.txt from the route list in src/config/site.js. */
 function seoFiles() {
   return {
-    name: 'dolel-seo-files',
+    name: 'tindal-seo-files',
     apply: 'build',
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);

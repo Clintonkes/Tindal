@@ -3,7 +3,7 @@ name: Deploy Frontend to GitHub Pages
 on:
   push:
     branches: [main]
-  # Rebuild from the Actions tab, e.g. after setting VITE_API_URL or CUSTOM_DOMAIN.
+  # Rebuild from the Actions tab, e.g. after setting CUSTOM_DOMAIN.
   workflow_dispatch:
 
 permissions:
@@ -19,23 +19,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Repo variables (Settings > Secrets and variables > Actions > Variables):
-      #   VITE_API_URL  – Render backend URL, e.g. https://dolel-backend.onrender.com
-      #   CUSTOM_DOMAIN – overrides the default domain below (canonical URLs, sitemap, CNAME)
-      VITE_API_URL: ${{ vars.VITE_API_URL }}
-      DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'dolelllc.com' }}
-      SITE_URL: https://${{ vars.CUSTOM_DOMAIN || 'dolelllc.com' }}
+      # Optional repo variable (Settings > Secrets and variables > Actions > Variables):
+      #   CUSTOM_DOMAIN – e.g. tindalholdings.com. Sets canonical URLs and the sitemap,
+      #   and writes a CNAME. Without it the site is served from github.io.
+      DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+      SITE_URL: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - name: Check VITE_API_URL is set
-        run: |
-          if [ -z "$VITE_API_URL" ]; then
-            echo "::warning::VITE_API_URL is not set, so form submissions show success but are not stored or emailed. Set the repo variable to the Render backend URL and re-run this workflow."
-          fi
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run lint
@@ -43,6 +37,7 @@ jobs:
       # domain root: asset URLs and the router base are resolved at runtime.
       - run: npm run build
       - name: Add CNAME for custom domain
+        if: ${{ vars.CUSTOM_DOMAIN != '' }}
         run: echo "$DOMAIN" > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
