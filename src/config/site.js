@@ -120,9 +120,9 @@ export const site = {
     // of a custom domain.
     repoBase: 'Tindal',
     githubUrl: 'https://clintonkes.github.io/Tindal',
-    // Canonical origin for meta tags and sitemap once a custom domain exists,
-    // e.g. 'https://tindalholdings.com'. Empty: the github.io URL is used.
-    domain: '',
+    // Canonical origin for meta tags, Open Graph, JSON-LD and the sitemap.
+    // The CUSTOM_DOMAIN repo variable overrides it at build time.
+    domain: 'https://tindalholdings.org',
   },
 };
 

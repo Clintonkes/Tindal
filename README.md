@@ -55,6 +55,18 @@ npm run preview
 
 ## Deploy
 
-One build serves both https://clintonkes.github.io/Tindal/ and a custom domain root. Asset paths are relative, the router base is detected at runtime, and `public/404.html` redirects deep links back to `index.html`. To use a custom domain, set the repo variable `CUSTOM_DOMAIN` (e.g. `tindalholdings.com`). The workflow then writes a CNAME and uses it for canonical URLs and the sitemap. You can also set `site.deploy.domain` in `src/config/site.js`.
+The site is served at **https://tindalholdings.org** (GitHub Pages, custom domain set in the repo's Pages settings). Canonical URLs, Open Graph tags, JSON-LD and `sitemap.xml` use that domain, from `site.deploy.domain` in `src/config/site.js` and the workflow's `DOMAIN`. The repo variable `CUSTOM_DOMAIN` overrides it.
+
+DNS at the registrar (Namecheap) must point at GitHub Pages:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | clintonkes.github.io. |
+
+The same build also works under a `/Tindal/` path: asset paths are relative, the router base is detected at runtime, and `public/404.html` redirects deep links back to `index.html`.
 
 Photos are Pexels images, hot-linked from `images.pexels.com`.

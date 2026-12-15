@@ -19,11 +19,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Optional repo variable (Settings > Secrets and variables > Actions > Variables):
-      #   CUSTOM_DOMAIN – e.g. tindalholdings.com. Sets canonical URLs and the sitemap,
-      #   and writes a CNAME. Without it the site is served from github.io.
-      DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
-      SITE_URL: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || '' }}
+      # The site is served at tindalholdings.org. The optional repo variable
+      # CUSTOM_DOMAIN (Settings > Secrets and variables > Actions > Variables)
+      # overrides it for canonical URLs, the sitemap and the CNAME file.
+      DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'tindalholdings.org' }}
+      SITE_URL: https://${{ vars.CUSTOM_DOMAIN || 'tindalholdings.org' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,7 +37,6 @@ jobs:
       # domain root: asset URLs and the router base are resolved at runtime.
       - run: npm run build
       - name: Add CNAME for custom domain
-        if: ${{ vars.CUSTOM_DOMAIN != '' }}
         run: echo "$DOMAIN" > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
