@@ -8,6 +8,12 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" />
+    <script>
+      // Pin the icon links to absolute URLs now, while the page URL is still the
+      // base one: the deep-link restore further down rewrites the URL, and the
+      // browser would otherwise look for the icons under the deep path.
+      document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (l) { l.href = l.href; });
+    </script>
     <link rel="preconnect" href="https://images.pexels.com" />
     <script>
       // On the home page, start downloading the hero photo before the app's
